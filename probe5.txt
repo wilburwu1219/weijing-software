@@ -1,0 +1,5 @@
+﻿EXISTS  C:/Users/Administrator/WorkBuddy/2026-05-26-09-23-23/knx-debugger-wpf/artifacts7/bin/WeijingControl.Api/debug/WeijingControl.Api.deps.json
+EXISTS  C:/Users/Administrator/WorkBuddy/2026-05-26-09-23-23/knx-debugger-wpf/artifacts7/bin/WeijingControl.Api/debug/WeijingControl.Api.dll
+EXISTS  C:/Users/Administrator/WorkBuddy/2026-05-26-09-23-23/knx-debugger-wpf/artifacts7/bin/WeijingControl.Api.Tests/debug/WeijingControl.Api.Tests.dll
+MISSING  C:/Users/Administrator/WorkBuddy/2026-05-26-09-23-23/knx-debugger-wpf/artifacts7/bin/WeijingControl.Api.Tests/debug/WeijingControl.Api.deps.json
+EXISTS  C:/Users/Administrator/WorkBuddy/2026-05-26-09-23-23/knx-debugger-wpf/artifacts7/bin/WeijingControl.Api.Tests/debug/WeijingControl.Api.dll

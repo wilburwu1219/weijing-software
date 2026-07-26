@@ -1,0 +1,72 @@
+﻿<UserControl x:Class="KnxDebugger.Views.Settings.ThemeSettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Brand.Bg}">
+    <StackPanel Margin="24">
+        <TextBlock Text="{DynamicResource Theme.Title}" Style="{StaticResource HeaderLabel}"/>
+
+        <!-- 主题模式 -->
+        <Border Style="{StaticResource CardBorder}">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource Theme.Mode}"
+                           Foreground="{DynamicResource Brand.TextSecondary}" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="rbLight" GroupName="ThemeMode"
+                                 Content="{DynamicResource Theme.Light}"
+                                 Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" Margin="0,0,20,0"
+                                 Checked="RbLight_Checked"/>
+                    <RadioButton x:Name="rbDark" GroupName="ThemeMode"
+                                 Content="{DynamicResource Theme.Dark}"
+                                 Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13"
+                                 Checked="RbDark_Checked"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- 色彩预设 -->
+        <Border Style="{StaticResource CardBorder}">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource Theme.Preset}"
+                           Foreground="{DynamicResource Brand.TextSecondary}" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                <UniformGrid Rows="1" Columns="5">
+                    <Button x:Name="btnVerdant" Content="{DynamicResource Theme.PresetVerdant}"
+                            Background="{DynamicResource Brand.Secondary}" Foreground="{DynamicResource Brand.OnPrimary}" BorderThickness="0"
+                            Height="60" Margin="4" Cursor="Hand"
+                            Click="BtnPreset_Click" Tag="verdant"/>
+                    <Button x:Name="btnOcean" Content="{DynamicResource Theme.PresetOcean}"
+                            Background="{DynamicResource Brand.Primary}" Foreground="{DynamicResource Brand.OnPrimary}" BorderThickness="0"
+                            Height="60" Margin="4" Cursor="Hand"
+                            Click="BtnPreset_Click" Tag="ocean"/>
+                    <Button x:Name="btnForest" Content="{DynamicResource Theme.PresetForest}"
+                            Background="{DynamicResource Brand.Success}" Foreground="{DynamicResource Brand.OnPrimary}" BorderThickness="0"
+                            Height="60" Margin="4" Cursor="Hand"
+                            Click="BtnPreset_Click" Tag="forest"/>
+                    <Button x:Name="btnSunset" Content="{DynamicResource Theme.PresetSunset}"
+                            Background="{DynamicResource Brand.Danger}" Foreground="{DynamicResource Brand.OnPrimary}" BorderThickness="0"
+                            Height="60" Margin="4" Cursor="Hand"
+                            Click="BtnPreset_Click" Tag="sunset"/>
+                    <Button x:Name="btnMono" Content="{DynamicResource Theme.PresetMono}"
+                            Background="{DynamicResource Brand.TextSecondary}" Foreground="{DynamicResource Brand.OnPrimary}" BorderThickness="0"
+                            Height="60" Margin="4" Cursor="Hand"
+                            Click="BtnPreset_Click" Tag="mono"/>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+
+        <!-- 预览 -->
+        <Border Style="{StaticResource CardBorder}">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource Theme.Preview}"
+                           Foreground="{DynamicResource Brand.TextSecondary}" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="120" Height="40" CornerRadius="4"
+                            Background="{DynamicResource Brand.Primary}" Margin="0,0,10,0"/>
+                    <Border Width="120" Height="40" CornerRadius="4"
+                            Background="{DynamicResource Brand.Secondary}" Margin="0,0,10,0"/>
+                    <Border Width="120" Height="40" CornerRadius="4"
+                            Background="{DynamicResource Brand.Accent}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,311 @@
+{
+    "flows": [
+        {
+            "id": "weijing_mqtt_subscribe",
+            "label": "MQTT 订阅设备状态",
+            "type": "tab",
+            "disabled": false,
+            "info": "流程1：订阅 weijing/+/+/status 主题，接收所有设备状态变更并输出到调试面板。"
+        },
+        {
+            "id": "mqtt_in_status",
+            "type": "mqtt in",
+            "z": "weijing_mqtt_subscribe",
+            "name": "订阅设备状态",
+            "topic": "weijing/+/+/status",
+            "qos": "0",
+            "datatype": "json",
+            "broker": "mqtt_broker_config",
+            "x": 150,
+            "y": 100,
+            "wires": [
+                ["debug_status"]
+            ]
+        },
+        {
+            "id": "debug_status",
+            "type": "debug",
+            "z": "weijing_mqtt_subscribe",
+            "name": "调试输出",
+            "active": true,
+            "tosidebar": true,
+            "console": false,
+            "tostatus": false,
+            "complete": "payload",
+            "targetType": "msg",
+            "x": 450,
+            "y": 100,
+            "wires": []
+        },
+        {
+            "id": "weijing_http_control",
+            "label": "HTTP 控制设备",
+            "type": "tab",
+            "disabled": false,
+            "info": "流程2：接收 HTTP POST /weijing/control，解析 JSON 后通过 MQTT 发布控制指令到 weijing/{location}/{device_type}/control。"
+        },
+        {
+            "id": "http_in_control",
+            "type": "http in",
+            "z": "weijing_http_control",
+            "name": "HTTP 控制入口",
+            "url": "/weijing/control",
+            "method": "post",
+            "upload": false,
+            "swaggerDoc": "",
+            "x": 150,
+            "y": 100,
+            "wires": [
+                ["function_build_topic"]
+            ]
+        },
+        {
+            "id": "function_build_topic",
+            "type": "function",
+            "z": "weijing_http_control",
+            "name": "构建 MQTT 主题",
+            "func": "var payload = msg.payload || {};\nvar location = payload.location || 'unknown';\nvar deviceType = payload.device_type || 'light';\nvar action = 'control';\n\nmsg.topic = 'weijing/' + location + '/' + deviceType + '/' + action;\nmsg.payload = JSON.stringify({\n    point_id: payload.point_id || '',\n    value: payload.value || '',\n    timestamp: new Date().toISOString()\n});\nreturn msg;",
+            "outputs": 1,
+            "noerr": 0,
+            "x": 380,
+            "y": 100,
+            "wires": [
+                ["mqtt_out_control", "http_response_control"]
+            ]
+        },
+        {
+            "id": "mqtt_out_control",
+            "type": "mqtt out",
+            "z": "weijing_http_control",
+            "name": "发布控制指令",
+            "topic": "",
+            "qos": "0",
+            "retain": "false",
+            "broker": "mqtt_broker_config",
+            "x": 650,
+            "y": 80,
+            "wires": []
+        },
+        {
+            "id": "http_response_control",
+            "type": "http response",
+            "z": "weijing_http_control",
+            "name": "HTTP 响应",
+            "statusCode": "200",
+            "headers": {
+                "content-type": "application/json"
+            },
+            "x": 650,
+            "y": 140,
+            "wires": []
+        },
+        {
+            "id": "weijing_energy_query",
+            "label": "定时查询能耗",
+            "type": "tab",
+            "disabled": false,
+            "info": "流程3：每小时查询蔚境智控能耗 API，将结果写入 InfluxDB（备选方案）。"
+        },
+        {
+            "id": "inject_energy_hourly",
+            "type": "inject",
+            "z": "weijing_energy_query",
+            "name": "每小时触发",
+            "props": [
+                {
+                    "p": "payload"
+                }
+            ],
+            "repeat": "3600",
+            "crontab": "",
+            "once": false,
+            "onceDelay": 0.1,
+            "topic": "",
+            "payload": "",
+            "payloadType": "date",
+            "x": 150,
+            "y": 100,
+            "wires": [
+                ["http_req_energy"]
+            ]
+        },
+        {
+            "id": "http_req_energy",
+            "type": "http request",
+            "z": "weijing_energy_query",
+            "name": "查询能耗 API",
+            "method": "GET",
+            "ret": "obj",
+            "paytoqs": "ignore",
+            "url": "http://localhost:5000/api/energy/daily",
+            "tls": "",
+            "persist": false,
+            "proxy": "",
+            "insecureHTTPParser": false,
+            "authType": "",
+            "senderr": false,
+            "headers": [],
+            "x": 380,
+            "y": 100,
+            "wires": [
+                ["influx_energy"]
+            ]
+        },
+        {
+            "id": "influx_energy",
+            "type": "influxdb out",
+            "z": "weijing_energy_query",
+            "name": "写入 InfluxDB",
+            "influxdb": "influx_config",
+            "measurement": "weijing_energy_backup",
+            "precision": "s",
+            "retentionPolicy": "",
+            "x": 630,
+            "y": 100,
+            "wires": []
+        },
+        {
+            "id": "weijing_scene_trigger",
+            "label": "场景触发",
+            "type": "tab",
+            "disabled": false,
+            "info": "流程4：接收 HTTP POST /weijing/scene/{id}，调用蔚境智控 API 执行场景。"
+        },
+        {
+            "id": "http_in_scene",
+            "type": "http in",
+            "z": "weijing_scene_trigger",
+            "name": "场景触发入口",
+            "url": "/weijing/scene/:sceneId",
+            "method": "post",
+            "upload": false,
+            "swaggerDoc": "",
+            "x": 150,
+            "y": 100,
+            "wires": [
+                ["function_scene_url"]
+            ]
+        },
+        {
+            "id": "function_scene_url",
+            "type": "function",
+            "z": "weijing_scene_trigger",
+            "name": "构建 API 请求",
+            "func": "var sceneId = msg.req.params.sceneId;\nmsg.url = 'http://localhost:5000/api/scene/execute/' + sceneId;\nmsg.method = 'POST';\nmsg.headers = {\n    'Authorization': 'Bearer ' + (global.get('weijing_jwt') || ''),\n    'Content-Type': 'application/json'\n};\nmsg.payload = {};\nreturn msg;",
+            "outputs": 1,
+            "noerr": 0,
+            "x": 380,
+            "y": 100,
+            "wires": [
+                ["http_req_scene"]
+            ]
+        },
+        {
+            "id": "http_req_scene",
+            "type": "http request",
+            "z": "weijing_scene_trigger",
+            "name": "调用场景 API",
+            "method": "post",
+            "ret": "obj",
+            "paytoqs": "ignore",
+            "url": "",
+            "tls": "",
+            "persist": false,
+            "proxy": "",
+            "insecureHTTPParser": false,
+            "authType": "",
+            "senderr": false,
+            "headers": [],
+            "x": 600,
+            "y": 100,
+            "wires": [
+                ["http_response_scene"]
+            ]
+        },
+        {
+            "id": "http_response_scene",
+            "type": "http response",
+            "z": "weijing_scene_trigger",
+            "name": "返回结果",
+            "statusCode": "200",
+            "headers": {
+                "content-type": "application/json"
+            },
+            "x": 820,
+            "y": 100,
+            "wires": []
+        },
+        {
+            "id": "weijing_telegram_export",
+            "label": "报文日志导出",
+            "type": "tab",
+            "disabled": false,
+            "info": "流程5：接收 HTTP GET /weijing/telegrams/export，调用蔚境智控 API 导出 KNX 报文日志为 CSV。"
+        },
+        {
+            "id": "http_in_telegram",
+            "type": "http in",
+            "z": "weijing_telegram_export",
+            "name": "报文导出入口",
+            "url": "/weijing/telegrams/export",
+            "method": "get",
+            "upload": false,
+            "swaggerDoc": "",
+            "x": 170,
+            "y": 100,
+            "wires": [
+                ["function_telegram_params"]
+            ]
+        },
+        {
+            "id": "function_telegram_params",
+            "type": "function",
+            "z": "weijing_telegram_export",
+            "name": "构建查询参数",
+            "func": "var startTime = msg.req.query.startTime || '';\nvar endTime = msg.req.query.endTime || '';\nmsg.url = 'http://localhost:5000/api/log/exportTelegrams?startTime=' + startTime + '&endTime=' + endTime;\nmsg.method = 'GET';\nmsg.headers = {\n    'Authorization': 'Bearer ' + (global.get('weijing_jwt') || '')\n};\nreturn msg;",
+            "outputs": 1,
+            "noerr": 0,
+            "x": 400,
+            "y": 100,
+            "wires": [
+                ["http_req_telegram"]
+            ]
+        },
+        {
+            "id": "http_req_telegram",
+            "type": "http request",
+            "z": "weijing_telegram_export",
+            "name": "请求 CSV 导出",
+            "method": "GET",
+            "ret": "txt",
+            "paytoqs": "ignore",
+            "url": "",
+            "tls": "",
+            "persist": false,
+            "proxy": "",
+            "insecureHTTPParser": false,
+            "authType": "",
+            "senderr": false,
+            "headers": [],
+            "x": 620,
+            "y": 100,
+            "wires": [
+                ["http_response_telegram"]
+            ]
+        },
+        {
+            "id": "http_response_telegram",
+            "type": "http response",
+            "z": "weijing_telegram_export",
+            "name": "返回 CSV",
+            "statusCode": "200",
+            "headers": {
+                "content-type": "text/csv",
+                "content-disposition": "attachment; filename=telegrams.csv"
+            },
+            "x": 840,
+            "y": 100,
+            "wires": []
+        }
+    ]
+}

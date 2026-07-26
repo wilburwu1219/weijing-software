@@ -1,0 +1,60 @@
+<UserControl x:Class="KnxDebugger.Views.HistoryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:KnxDebugger.Views.Controls"
+             Background="{DynamicResource Brand.Bg}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="300"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 查询条件栏 -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Style="{StaticResource LabelText}" Text="{DynamicResource Hist.FilterPoint}"/>
+            <TextBox x:Name="txtPointName" Grid.Column="1" Style="{StaticResource InputBox}"/>
+            <TextBlock Grid.Column="2" Style="{StaticResource LabelText}" Margin="16,0,0,0" Text="{DynamicResource Hist.StartDate}"/>
+            <DatePicker x:Name="dpStart" Grid.Column="3" Width="120"/>
+            <TextBlock Grid.Column="4" Style="{StaticResource LabelText}" Margin="16,0,0,0" Text="{DynamicResource Hist.EndDate}"/>
+            <DatePicker x:Name="dpEnd" Grid.Column="5" Width="120"/>
+            <Button x:Name="btnQuery" Grid.Column="6" Style="{StaticResource PrimaryButton}"
+                    Content="{DynamicResource Hist.Query}" Click="BtnQuery_Click" Margin="16,0,0,0"/>
+            <Button x:Name="btnExport" Grid.Column="7" Style="{StaticResource SuccessButton}"
+                    Content="{DynamicResource Hist.Export}" Click="BtnExport_Click" Margin="8,0,0,0"/>
+            <TextBlock Grid.Column="9" Style="{StaticResource HeaderLabel}" Text="{DynamicResource Hist.Title}" Margin="16,0,0,0"/>
+        </Grid>
+
+        <!-- 趋势图 -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,0,0,8">
+            <ctrl:TrendChart x:Name="trendChart"/>
+        </Border>
+
+        <!-- 记录列表 -->
+        <DataGrid x:Name="dgRecords" Grid.Row="2" Style="{StaticResource DataGridStyle}"
+                  ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                  AutoGenerateColumns="False" CanUserAddRows="False"
+                  IsReadOnly="True" BorderThickness="1">
+            <DataGrid.Columns>
+                <DataGridTextColumn x:Name="colRecTime" Binding="{Binding Timestamp}" Width="160"/>
+                <DataGridTextColumn x:Name="colRecName" Binding="{Binding PointName}" Width="150"/>
+                <DataGridTextColumn x:Name="colRecAddr" Binding="{Binding GroupAddress}" Width="100"/>
+                <DataGridTextColumn x:Name="colRecValue" Binding="{Binding Value}" Width="120"/>
+                <DataGridTextColumn x:Name="colRecDpt" Binding="{Binding DptType}" Width="160"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

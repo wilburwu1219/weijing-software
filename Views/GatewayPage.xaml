@@ -1,0 +1,44 @@
+<UserControl x:Class="KnxDebugger.Views.GatewayPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:KnxDebugger.Views.Controls"
+             Background="{DynamicResource Brand.Bg}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ==================== 顶部操作栏 ==================== -->
+        <Border Grid.Row="0" Background="{DynamicResource Brand.BgAlt}" BorderBrush="{DynamicResource Brand.Border}" BorderThickness="0,0,0,1" Padding="16,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource Brand.Gateway.PageTitle}" Foreground="{DynamicResource Brand.Primary}" FontSize="16"
+                           FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,24,0"/>
+                <Button x:Name="btnAddGateway" Style="{StaticResource PrimaryButton}"
+                        Content="{DynamicResource Brand.Gateway.Add}" Click="BtnAddGateway_Click" Margin="0,0,8,0"/>
+                <Button x:Name="btnConnectAll" Style="{StaticResource SuccessButton}"
+                        Content="{DynamicResource Brand.Gateway.ConnectAll}" Click="BtnConnectAll_Click" Margin="0,0,8,0"/>
+                <Button x:Name="btnDisconnectAll" Style="{StaticResource DangerButton}"
+                        Content="{DynamicResource Brand.Gateway.DisconnectAll}" Click="BtnDisconnectAll_Click" Margin="0,0,8,0"/>
+                <Button x:Name="btnRefresh" Style="{StaticResource PrimaryButton}"
+                        Content="{DynamicResource Brand.Gateway.Refresh}" Click="BtnRefresh_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ==================== 网关卡片区域 ==================== -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <WrapPanel x:Name="gatewayCardsPanel" Margin="16,12"/>
+        </ScrollViewer>
+
+        <!-- ==================== 底部状态栏 ==================== -->
+        <Border Grid.Row="2" Background="{DynamicResource Brand.InputBg}" BorderBrush="{DynamicResource Brand.Border}" BorderThickness="0,1,0,0" Padding="16,8">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="txtTotalGateways" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="12" Margin="0,0,24,0"/>
+                <TextBlock x:Name="txtConnectedGateways" Foreground="{DynamicResource Brand.Success}" FontSize="12" Margin="0,0,24,0"/>
+                <TextBlock x:Name="txtTotalConnections" Foreground="{DynamicResource Brand.Primary}" FontSize="12" Margin="0,0,24,0"/>
+                <TextBlock x:Name="txtLoadSummary" Foreground="{DynamicResource Brand.Warning}" FontSize="12"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

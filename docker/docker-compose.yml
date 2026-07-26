@@ -1,0 +1,164 @@
+# =============================================================================
+# 蔚境智控 v3 商用版 — Docker 全栈编排
+# =============================================================================
+# 包含服务：weijing-api / influxdb / nodered / fuxa / mosquitto
+# 启动方式：docker compose up -d
+# =============================================================================
+
+version: "3.9"
+
+services:
+  # ---------------------------------------------------------------------------
+  # 蔚境智控 API 服务（ASP.NET Core 8.0）
+  # ---------------------------------------------------------------------------
+  weijing-api:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.api
+    container_name: weijing-api
+    restart: unless-stopped
+    ports:
+      - "5080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+      - ConnectionStrings__Sqlite=Data Source=/data/weijing.db
+      - InfluxDB__Url=http://influxdb:8086
+      - InfluxDB__Token=${INFLUXDB_TOKEN:-weijing-token}
+      - InfluxDB__Bucket=weijing
+      - InfluxDB__Org=weijing
+      - Mqtt__Broker=mosquitto
+      - Mqtt__Port=1883
+      - Mqtt__ClientId=weijing-api
+      - Fuxa__Url=http://fuxa:1881
+      - Fuxa__Username=${FUXA_USER:-admin}
+      - Fuxa__Password=${FUXA_PASS:-admin}
+      - Jwt__SecretKey=${JWT_SECRET:-WeijingControl2024SecureKeyForJwtTokenGeneration!}
+      - Jwt__Issuer=WeijingControl
+      - Jwt__Audience=WeijingControl
+      - Jwt__ExpireHours=24
+    volumes:
+      - weijing-api-data:/data
+    depends_on:
+      influxdb:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    networks:
+      - weijing-net
+
+  # ---------------------------------------------------------------------------
+  # InfluxDB 2.x — 时序数据存储（历史记录 + 能耗数据）
+  # ---------------------------------------------------------------------------
+  influxdb:
+    image: influxdb:2.7
+    container_name: weijing-influxdb
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=${INFLUXDB_PASSWORD:-WeijingAdmin2024}
+      - DOCKER_INFLUXDB_INIT_ORG=weijing
+      - DOCKER_INFLUXDB_INIT_BUCKET=weijing
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=${INFLUXDB_TOKEN:-weijing-token}
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - influxdb-config:/etc/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - weijing-net
+
+  # ---------------------------------------------------------------------------
+  # Mosquitto MQTT Broker — KNX 与外部系统双向桥接
+  # ---------------------------------------------------------------------------
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: weijing-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+    networks:
+      - weijing-net
+
+  # ---------------------------------------------------------------------------
+  # Node-RED — 可视化流程编排（5 个预置流程模板）
+  # ---------------------------------------------------------------------------
+  nodered:
+    image: nodered/node-red:3.1
+    container_name: weijing-nodered
+    restart: unless-stopped
+    ports:
+      - "1880:1880"
+    environment:
+      - TZ=Asia/Shanghai
+      - MQTT_BROKER=mosquitto
+      - MQTT_PORT=1883
+      - API_URL=http://weijing-api:8080
+    volumes:
+      - ./nodered/flows.json:/data/flows.json:ro
+      - ./nodered/settings.js:/data/settings.js:ro
+      - ./nodered/package.json:/data/package.json:ro
+      - nodered-data:/data
+    depends_on:
+      - mosquitto
+      - weijing-api
+    networks:
+      - weijing-net
+
+  # ---------------------------------------------------------------------------
+  # FUXA — 工业组态可视化平台
+  # ---------------------------------------------------------------------------
+  fuxa:
+    image: frangoteam/fuxa:latest
+    container_name: weijing-fuxa
+    restart: unless-stopped
+    ports:
+      - "1881:1881"
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./fuxa/config.json:/usr/src/app/server/config.json:ro
+      - fuxa-data:/usr/src/app/server/var
+      - ./fuxa/projects:/usr/src/app/server/var/projects:ro
+    depends_on:
+      - weijing-api
+    networks:
+      - weijing-net
+
+# =============================================================================
+# 命名卷
+# =============================================================================
+volumes:
+  weijing-api-data:
+    driver: local
+  influxdb-data:
+    driver: local
+  influxdb-config:
+    driver: local
+  mosquitto-data:
+    driver: local
+  mosquitto-log:
+    driver: local
+  nodered-data:
+    driver: local
+  fuxa-data:
+    driver: local
+
+# =============================================================================
+# 网络
+# =============================================================================
+networks:
+  weijing-net:
+    driver: bridge
+    name: weijing-network

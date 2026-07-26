@@ -1,0 +1,168 @@
+<UserControl x:Class="KnxDebugger.Views.TaskPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Brand.Bg}">
+    <TabControl Background="Transparent" BorderThickness="0">
+
+        <!-- ========== 定时任务 Tab ========== -->
+        <TabItem Header="{DynamicResource Task.Schedules}">
+            <TabItem.Style>
+                <Style TargetType="TabItem">
+                    <Setter Property="Foreground" Value="{DynamicResource Brand.Primary}"/>
+                    <Setter Property="FontSize" Value="13"/>
+                    <Setter Property="Padding" Value="16,8"/>
+                </Style>
+            </TabItem.Style>
+            <Grid Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="200"/>
+                </Grid.RowDefinitions>
+
+                <!-- 操作栏 -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                    <Button x:Name="btnAddTask" Style="{StaticResource PrimaryButton}"
+                            Content="{DynamicResource Task.AddTask}" Click="BtnAddTask_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="btnDeleteTask" Style="{StaticResource DangerButton}"
+                            Content="{DynamicResource Task.DeleteTask}" Click="BtnDeleteTask_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="btnEnableAll" Style="{StaticResource SuccessButton}"
+                            Content="{DynamicResource Task.EnableAll}" Click="BtnEnableAll_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="btnDisableAll" Style="{StaticResource DangerButton}"
+                            Content="{DynamicResource Task.DisableAll}" Click="BtnDisableAll_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="btnExportTasks" Style="{StaticResource PrimaryButton}"
+                            Content="{DynamicResource Task.Export}" Click="BtnExportTasks_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="btnSaveTasks" Style="{StaticResource SuccessButton}"
+                            Content="{DynamicResource Common.Save}" Click="BtnSaveTasks_Click" Margin="0,0,16,0"/>
+                    <TextBlock x:Name="txtTaskCount" Style="{StaticResource LabelText}"
+                               Text="--" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- 任务列表（虚拟化滚动，支持 20000+ 任务） -->
+                <DataGrid x:Name="dgTasks" Grid.Row="1" Style="{StaticResource DataGridStyle}"
+                          ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                          SelectionMode="Single" SelectionUnit="FullRow"
+                          AutoGenerateColumns="False" CanUserAddRows="False"
+                          IsReadOnly="True" BorderThickness="1"
+                          EnableRowVirtualization="True"
+                          VirtualizingPanel.IsVirtualizing="True"
+                          VirtualizingPanel.VirtualizationMode="Recycling"
+                          VirtualizingPanel.ScrollUnit="Pixel"
+                          SelectionChanged="DgTasks_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn x:Name="colTaskEnabled" Binding="{Binding Enabled}" Width="50" IsReadOnly="False"/>
+                        <DataGridTextColumn x:Name="colTaskName" Binding="{Binding Name}" Width="120"/>
+                        <DataGridTextColumn x:Name="colTaskCreator" Binding="{Binding Creator}" Width="80"/>
+                        <DataGridTextColumn x:Name="colTriggerType" Binding="{Binding TriggerType}" Width="80"/>
+                        <DataGridTextColumn x:Name="colTriggerTime" Binding="{Binding TriggerTime}" Width="100"/>
+                        <DataGridTextColumn x:Name="colRepeatRule" Binding="{Binding RepeatRule}" Width="90"/>
+                        <DataGridTextColumn x:Name="colHolidayMode" Binding="{Binding HolidayMode}" Width="100"/>
+                        <DataGridTextColumn x:Name="colSceneRef" Binding="{Binding SceneRef}" Width="90"/>
+                        <DataGridTextColumn x:Name="colNextTrigger" Binding="{Binding NextTriggerTime}" Width="140"/>
+                        <DataGridTextColumn x:Name="colActionCount" Binding="{Binding Actions.Count}" Width="60"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- 动作编辑区 -->
+                <Border Grid.Row="2" Style="{StaticResource CardBorder}" Margin="0,8,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Style="{StaticResource LabelText}" Text="{DynamicResource Task.ColActions}"/>
+                            <Button x:Name="btnAddAction" Style="{StaticResource PrimaryButton}"
+                                    Content="{DynamicResource Task.AddAction}" Click="BtnAddAction_Click" Margin="8,0,0,0" FontSize="12" Padding="8,4"/>
+                            <Button x:Name="btnDeleteAction" Style="{StaticResource DangerButton}"
+                                    Content="{DynamicResource Task.DeleteAction}" Click="BtnDeleteAction_Click" Margin="8,0,0,0" FontSize="12" Padding="8,4"/>
+                            <Button x:Name="btnExecuteTask" Style="{StaticResource SuccessButton}"
+                                    Content="{DynamicResource Task.ExecuteNow}" Click="BtnExecuteTask_Click" Margin="16,0,0,0" FontSize="12" Padding="8,4"/>
+                        </StackPanel>
+                        <DataGrid x:Name="dgActions" Grid.Row="1" Style="{StaticResource DataGridStyle}"
+                                  ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                                  AutoGenerateColumns="False" CanUserAddRows="False"
+                                  IsReadOnly="False" BorderThickness="1" FontSize="11">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn x:Name="colActionPoint" Header="PointName" Binding="{Binding PointName}" Width="160"/>
+                                <DataGridTextColumn x:Name="colActionValue" Header="TargetValue" Binding="{Binding TargetValue}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </TabItem>
+
+        <!-- ========== 场景管理 Tab ========== -->
+        <TabItem Header="{DynamicResource Task.Scenes}">
+            <TabItem.Style>
+                <Style TargetType="TabItem">
+                    <Setter Property="Foreground" Value="{DynamicResource Brand.Primary}"/>
+                    <Setter Property="FontSize" Value="13"/>
+                    <Setter Property="Padding" Value="16,8"/>
+                </Style>
+            </TabItem.Style>
+            <Grid Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- 操作栏 -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                    <Button x:Name="btnAddScene" Style="{StaticResource PrimaryButton}"
+                            Content="{DynamicResource Task.AddScene}" Click="BtnAddScene_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="btnDeleteScene" Style="{StaticResource DangerButton}"
+                            Content="{DynamicResource Task.DeleteScene}" Click="BtnDeleteScene_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="btnCallScene" Style="{StaticResource SuccessButton}"
+                            Content="{DynamicResource Task.CallScene}" Click="BtnCallScene_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="btnAllOnScene" Style="{StaticResource SuccessButton}"
+                            Content="{DynamicResource Task.AllOn}" Click="BtnAllOnScene_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="btnAllOffScene" Style="{StaticResource DangerButton}"
+                            Content="{DynamicResource Task.AllOff}" Click="BtnAllOffScene_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="btnTestScene" Style="{StaticResource PrimaryButton}"
+                            Content="{DynamicResource Task.TestScene}" Click="BtnTestScene_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="btnSaveScenes" Style="{StaticResource PrimaryButton}"
+                            Content="{DynamicResource Common.Save}" Click="BtnSaveScenes_Click"/>
+                </StackPanel>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 场景列表 -->
+                    <ListBox x:Name="lbScenes" Grid.Column="0"
+                             Background="{DynamicResource Brand.InputBg}" Foreground="{DynamicResource Brand.TextPrimary}" BorderBrush="{DynamicResource Brand.Border}"
+                             SelectionChanged="LbScenes_SelectionChanged"/>
+
+                    <!-- 场景动作编辑 -->
+                    <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="8,0,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                <Button Style="{StaticResource PrimaryButton}"
+                                        Content="{DynamicResource Task.AddAction}" Click="BtnAddSceneAction_Click" FontSize="12" Padding="8,4"/>
+                                <Button Style="{StaticResource DangerButton}"
+                                        Content="{DynamicResource Task.DeleteAction}" Click="BtnDeleteSceneAction_Click" Margin="8,0,0,0" FontSize="12" Padding="8,4"/>
+                            </StackPanel>
+                            <DataGrid x:Name="dgSceneActions" Grid.Row="1" Style="{StaticResource DataGridStyle}"
+                                      ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                                      AutoGenerateColumns="False" CanUserAddRows="False"
+                                      IsReadOnly="False" BorderThickness="1" FontSize="11">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="PointName" Binding="{Binding PointName}" Width="160"/>
+                                    <DataGridTextColumn Header="TargetValue" Binding="{Binding TargetValue}" Width="120"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</UserControl>

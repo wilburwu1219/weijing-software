@@ -1,0 +1,96 @@
+%% ============ ① 树节点选中 → 加载组态页 ============
+sequenceDiagram
+    actor User
+    participant TV as TreeView(XAML)
+    participant SN as SpaceNodeViewModel
+    participant CP as ControlPageViewModel
+    participant Svc as ControlPageService
+    participant CV as CanvasViewModel
+    participant DC as DeviceWidget(Items)
+
+    User->>TV: 点击“一层照明”节点
+    TV->>SN: SelectedItemChanged → IsSelected
+    SN->>CP: SelectedNode 变更(INPC)
+    CP->>CP: LoadSelectedPageCommand.Execute
+    CP->>Svc: GetBySpaceId(Room.Id)
+    alt 存在组态
+        Svc-->>CP: ControlPageConfig
+        CP->>CV: LoadConfig(config)
+        CV->>CV: 重建 Widgets(WidgetViewModel)
+        CV->>DC: ItemsSource 刷新
+        DC-->>User: 画布渲染设备控件
+    else 无组态(首次)
+        Svc-->>CP: null
+        CP->>CV: LoadDefaultForRoom(room)
+        CV-->>User: 空白画布 + “点击添加设备”提示
+    end
+
+%% ============ ② 画布滚轮缩放 / 拖拽平移 ============
+sequenceDiagram
+    actor User
+    participant Canvas as Canvas(View)
+    participant CV as CanvasViewModel
+    participant XF as ScaleTransform
+    participant TT as TranslateTransform
+
+    User->>Canvas: 鼠标滚轮(Delta)
+    Canvas->>CV: ZoomTo(centerPoint, factor)
+    CV->>CV: Scale = Clamp(Scale*factor, 0.2, 4)
+    CV->>XF: ScaleX/ScaleY = Scale(INPC)
+    XF-->>Canvas: 视觉缩放
+    User->>Canvas: 左键拖拽(MouseDown+Move)
+    Canvas->>CV: Pan(dx, dy)
+    CV->>TT: OffsetX/OffsetY += delta(INPC)
+    TT-->>Canvas: 视觉平移
+    User->>Canvas: 点击工具栏“重置”
+    Canvas->>CV: ResetViewCommand
+    CV->>XF: Scale = 1
+    CV->>TT: OffsetX = OffsetY = 0
+
+%% ============ ③ 页面管理弹窗增删改 ============
+sequenceDiagram
+    actor Admin
+    participant Icon as 页面管理图标
+    participant PM as PageManagePanel(Popup)
+    participant PMV as PageManageViewModel
+    participant SS as SpaceService
+    participant CP as ControlPageViewModel
+    participant Dlg as SpaceEditDialog(复用)
+
+    Admin->>Icon: 点击右上角图标
+    Icon->>PM: IsOpen = true(展开折叠面板)
+    Admin->>PMV: AddBuildingCommand
+    PMV->>Dlg: 打开 SpaceEditDialog(类型=Area)
+    Admin->>Dlg: 填 名称/排序/上级
+    Dlg->>PMV: 确认
+    PMV->>SS: AddArea(area)
+    SS->>SS: Save() + 触发 SpacesChanged
+    SS->>CP: SpacesChanged 事件
+    CP->>CP: OnSpacesChanged → 重建 TreeNodes
+    CP-->>Admin: 左侧树新增“建筑”节点
+    Note over PMV,SS: 楼层/房间同理(AddFloor/AddRoom，含归属上级下拉)
+
+%% ============ ④ 权限模式切换 ============
+sequenceDiagram
+    actor User
+    participant Auth as AuthService/UserInfo
+    participant PS as PermissionService
+    participant CP as ControlPageViewModel
+    participant UI as ControlPage(XAML)
+
+    User->>Auth: 登录(admin / 普通用户)
+    Auth->>PS: 构造(CurrentUser)
+    PS->>PS: IsAdministrator = (UserType==Admin)
+    PS->>PS: Mode = IsAdministrator ? Design : Operate
+    PS->>CP: 通知 ModeChanged
+    CP->>CP: IsDesignMode = (Mode==Design)
+    CP->>UI: IsDesignMode(INPC)
+    alt 管理员
+        UI-->>User: 显示编辑按钮/右键菜单/拖拽手柄(设计模式)
+        User->>CP: ToggleModeCommand
+        CP->>PS: SetMode(Operate)
+        UI-->>User: 切换为操作员视图(隐藏编辑)
+    else 普通操作员
+        UI-->>User: 仅控制与预览，编辑入口禁用/隐藏
+        Note over UI: ToggleMode 按钮 IsEnabled=false
+    end

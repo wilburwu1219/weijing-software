@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640">
+  <rect x="0" y="0" width="1200" height="640" fill="#1a1a2e" stroke="#333" stroke-width="2"/>
+  <rect x="40" y="40" width="520" height="260" fill="none" stroke="#555" stroke-width="2"/>
+  <rect x="600" y="40" width="520" height="260" fill="none" stroke="#555" stroke-width="2"/>
+  <rect x="40" y="340" width="520" height="240" fill="none" stroke="#555" stroke-width="2"/>
+  <rect x="600" y="340" width="520" height="240" fill="none" stroke="#555" stroke-width="2"/>
+  <text x="300" y="180" fill="#888" font-size="24" text-anchor="middle">客厅</text>
+  <text x="860" y="180" fill="#888" font-size="24" text-anchor="middle">卧室</text>
+  <text x="300" y="470" fill="#888" font-size="24" text-anchor="middle">餐厅</text>
+  <text x="860" y="470" fill="#888" font-size="24" text-anchor="middle">书房</text>
+  <text x="600" y="615" fill="#666" font-size="18" text-anchor="middle">楼层平面图占位 — 请替换为真实图纸</text>
+</svg>

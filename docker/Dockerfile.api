@@ -1,0 +1,67 @@
+# =============================================================================
+# 蔚境智控 API — Docker 多阶段构建
+# =============================================================================
+# 阶段 1: build   — 使用 SDK 镜像编译发布
+# 阶段 2: development — 开发模式（不裁剪，含调试工具）
+# 阶段 3: runtime — 生产运行时镜像（最小化）
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# 阶段 1：构建
+# ---------------------------------------------------------------------------
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+# 先拷贝 csproj 以利用 Docker 缓存层
+COPY src/WeijingControl.Core/WeijingControl.Core.csproj ./WeijingControl.Core/
+COPY src/WeijingControl.Api/WeijingControl.Api.csproj ./WeijingControl.Api/
+
+# 恢复 NuGet 包
+RUN dotnet restore ./WeijingControl.Api/WeijingControl.Api.csproj
+
+# 拷贝源码
+COPY src/WeijingControl.Core/ ./WeijingControl.Core/
+COPY src/WeijingControl.Api/ ./WeijingControl.Api/
+
+# 发布 Release 版本
+RUN dotnet publish ./WeijingControl.Api/WeijingControl.Api.csproj \
+    -c Release \
+    -o /app/publish \
+    /p:UseAppHost=false \
+    --no-restore
+
+# ---------------------------------------------------------------------------
+# 阶段 2：开发（docker-compose.override.yml 中 target: development）
+# ---------------------------------------------------------------------------
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS development
+WORKDIR /app
+COPY --from=build /app/publish ./
+EXPOSE 8080
+EXPOSE 8081
+ENTRYPOINT ["dotnet", "WeijingControl.Api.dll"]
+
+# ---------------------------------------------------------------------------
+# 阶段 3：运行时（默认目标）
+# ---------------------------------------------------------------------------
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+WORKDIR /app
+
+# 创建数据目录（SQLite 数据库文件）
+RUN mkdir -p /data && chown -R app:app /data
+
+# 拷贝发布产物
+COPY --from=build /app/publish ./
+
+# 配置运行时环境
+ENV ASPNETCORE_URLS=http://+:8080
+ENV ASPNETCORE_ENVIRONMENT=Docker
+ENV DOTNET_RUNNING_IN_CONTAINER=true
+ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
+
+EXPOSE 8080
+
+# 健康检查
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+    CMD curl -f http://localhost:8080/health || exit 1
+
+ENTRYPOINT ["dotnet", "WeijingControl.Api.dll"]

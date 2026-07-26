@@ -1,0 +1,70 @@
+﻿<UserControl x:Class="KnxDebugger.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Brand.Bg}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- 左侧目录 -->
+        <Border Grid.Column="0" Background="{DynamicResource Brand.BgAlt}" BorderBrush="{DynamicResource Brand.Border}" BorderThickness="0,0,1,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="pnlMenu">
+                    <TreeView x:Name="treeMenu" Background="Transparent" BorderThickness="0"
+                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                              SelectedItemChanged="TreeMenu_SelectedItemChanged"
+                              PreviewMouseLeftButtonDown="TreeMenu_PreviewMouseLeftButtonDown">
+                        <TreeView.ItemContainerStyle>
+                            <Style TargetType="TreeViewItem">
+                                <Setter Property="Padding" Value="20,10"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Brand.TextSecondary}"/>
+                                <Setter Property="FontSize" Value="13"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="TreeViewItem">
+                                            <StackPanel>
+                                                <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                                        Padding="{TemplateBinding Padding}">
+                                                    <ContentPresenter/>
+                                                </Border>
+                                                <ItemsPresenter>
+                                                    <ItemsPresenter.Style>
+                                                        <Style TargetType="ItemsPresenter">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </ItemsPresenter.Style>
+                                                </ItemsPresenter>
+                                            </StackPanel>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="bd" Property="Background" Value="{DynamicResource Brand.Border}"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource Brand.PrimaryLight}"/>
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="bd" Property="Background" Value="{DynamicResource Brand.Primary}"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource Brand.OnPrimary}"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </TreeView.ItemContainerStyle>
+                    </TreeView>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- 右侧内容区 -->
+        <ContentControl x:Name="ctnDetail" Grid.Column="1"/>
+    </Grid>
+</UserControl>

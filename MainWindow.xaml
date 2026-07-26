@@ -1,0 +1,150 @@
+<Window x:Class="KnxDebugger.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource App.Title}"
+        Height="800" Width="1366"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Brand.Bg}"
+        ResizeMode="CanResize"
+        MinWidth="1200" MinHeight="700">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>   <!-- 顶部状态栏 -->
+            <RowDefinition Height="*"/>    <!-- 主体 -->
+            <RowDefinition Height="120"/>  <!-- 底部日志 -->
+        </Grid.RowDefinitions>
+
+        <!-- ==================== 顶部状态栏 ==================== -->
+        <Border Grid.Row="0" Background="{DynamicResource Brand.BgAlt}" BorderBrush="{DynamicResource Brand.Border}" BorderThickness="0,0,0,1">
+            <Grid Margin="12,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="{DynamicResource App.Title}"
+                           Foreground="{DynamicResource Brand.Primary}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="24,0">
+                    <Ellipse x:Name="statusDot" Width="10" Height="10" Fill="{DynamicResource Brand.Danger}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="txtConnStatus" Text="{DynamicResource Status.Disconnected}"
+                               Foreground="{DynamicResource Brand.TextSecondary}" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="24,0">
+                    <TextBlock Text="{DynamicResource Top.Send}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="12" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="txtSendCount" Text="0" Foreground="{DynamicResource Brand.Success}" FontSize="12" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Top.Receive}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="12" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="txtRecvCount" Text="0" Foreground="{DynamicResource Brand.Primary}" FontSize="12" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="4" x:Name="txtClock" Text="--:--:--"
+                           Foreground="{DynamicResource Brand.TextSecondary}" FontSize="12" VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Column="5" Text="{DynamicResource Top.User}"
+                           Foreground="{DynamicResource Brand.TextSecondary}" FontSize="12" Margin="16,0,4,0" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="6" x:Name="txtCurrentUser" Text="-"
+                           Foreground="{DynamicResource Brand.Secondary}" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="7" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                    <Button x:Name="btnLogout" Content="{DynamicResource Top.Logout}" Click="BtnLogout_Click"
+                            Background="Transparent" Foreground="{DynamicResource Brand.Danger}" BorderThickness="0"
+                            FontSize="12" Cursor="Hand" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                    <Button x:Name="btnLang" Content="EN" Click="BtnLang_Click"
+                            Background="Transparent" Foreground="{DynamicResource Brand.Primary}" BorderThickness="0"
+                            FontSize="12" Cursor="Hand" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ==================== 主体 ==================== -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="180"/>  <!-- 左侧导航 -->
+                <ColumnDefinition Width="*"/>    <!-- 内容区 -->
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧导航栏：固定 5 项主菜单 -->
+            <Border Grid.Column="0" Background="{DynamicResource Brand.BgAlt}" BorderBrush="{DynamicResource Brand.Border}" BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Hidden">
+                    <StackPanel x:Name="navPanel" Margin="0,8">
+                        <Button x:Name="navControl" Style="{StaticResource NavButtonActive}"
+                                Content="{DynamicResource Nav.Control}" Click="Nav_Click" Tag="control"/>
+                        <Button x:Name="navTasks" Style="{StaticResource NavButton}"
+                                Content="{DynamicResource Nav.Tasks}" Click="Nav_Click" Tag="tasks"/>
+                        <Button x:Name="navChart" Style="{StaticResource NavButton}"
+                                Content="{DynamicResource Nav.Chart}" Click="Nav_Click" Tag="chart"/>
+                        <Button x:Name="navRecord" Style="{StaticResource NavButton}"
+                                Content="{DynamicResource Nav.Record}" Click="Nav_Click" Tag="record"/>
+                        <Button x:Name="navData" Style="{StaticResource NavButton}"
+                                Content="{DynamicResource Nav.Data}" Click="Nav_Click" Tag="data"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- 内容区 -->
+            <Border Grid.Column="1" Background="{DynamicResource Brand.Bg}" Padding="20">
+                <ContentControl x:Name="contentArea"/>
+            </Border>
+        </Grid>
+
+        <!-- ==================== 底部日志栏 ==================== -->
+        <Border Grid.Row="2" Background="{DynamicResource Brand.BgAlt}" BorderBrush="{DynamicResource Brand.Border}" BorderThickness="0,1,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <TextBlock Text="{DynamicResource Log.SystemLog}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="11"
+                               Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    <Button Content="{DynamicResource Btn.Clear}" Click="BtnClearLog_Click"
+                            HorizontalAlignment="Right" Margin="0,0,12,0"
+                            Background="Transparent" Foreground="{DynamicResource Brand.TextSecondary}" BorderThickness="0"
+                            FontSize="11" Cursor="Hand"/>
+                </Grid>
+                <ListBox x:Name="lbSystemLog" Grid.Row="1" Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         VirtualizingPanel.VirtualizationMode="Recycling">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Margin="8,1">
+                                <TextBlock Text="{Binding Timestamp, StringFormat='[{0}] '}"
+                                           Foreground="{DynamicResource Brand.TextSecondary}" FontSize="11" FontFamily="Consolas"/>
+                                <TextBlock Text="{Binding Message}" FontSize="11" FontFamily="Consolas" TextWrapping="Wrap">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brand.TextSecondary}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Level}" Value="Error">
+                                                    <Setter Property="Foreground" Value="{DynamicResource Brand.Danger}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Level}" Value="Warning">
+                                                    <Setter Property="Foreground" Value="{DynamicResource Brand.Warning}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="IsTabStop" Value="False"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

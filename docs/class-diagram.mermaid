@@ -1,0 +1,304 @@
+%% ============================================================
+%% KNX 智能照明中控软件 — 类图
+%% ============================================================
+
+classDiagram
+
+    %% ==================== 枚举 ====================
+
+    class DeviceType {
+        <<enum>>
+        Light
+        Dimmer
+        ColorTemp
+        Rgb
+        Hvac
+        FloorHeating
+        FreshAir
+        Music
+        Sensor
+        Curtain
+    }
+
+    class TriggerType {
+        <<enum>>
+        Daily
+        Weekly
+        Once
+    }
+
+    class LogCategory {
+        <<enum>>
+        System
+        Bus
+    }
+
+    class LogLevel {
+        <<enum>>
+        Info
+        Warning
+        Error
+    }
+
+    %% ==================== 数据模型 ====================
+
+    class DevicePoint {
+        +string Id
+        +string Name
+        +DeviceType DeviceType
+        +string ControlAddress
+        +string StatusAddress
+        +string DptType
+        +string Area
+        +string Room
+        +bool Enabled
+        +string CurrentValue
+        +event PropertyChangedEventHandler PropertyChanged
+        +void OnPropertyChanged(string)
+    }
+
+    class TaskAction {
+        +string PointId
+        +string PointName
+        +string TargetValue
+    }
+
+    class ScheduleTask {
+        +string Id
+        +string Name
+        +TriggerType TriggerType
+        +string TriggerTime
+        +int[] Weekdays
+        +bool Enabled
+        +List~TaskAction~ Actions
+        +string NextTriggerTime
+        +event PropertyChangedEventHandler PropertyChanged
+    }
+
+    class Scene {
+        +string Id
+        +string Name
+        +List~TaskAction~ Actions
+        +event PropertyChangedEventHandler PropertyChanged
+    }
+
+    class HistoryRecord {
+        +string Timestamp
+        +string PointName
+        +string GroupAddress
+        +string Value
+        +string DptType
+        +string DeviceType
+    }
+
+    class LogEntry {
+        +string Timestamp
+        +LogCategory Category
+        +LogLevel Level
+        +string Message
+    }
+
+    %% ==================== 服务层 ====================
+
+    class KnxService {
+        -KnxBus _bus
+        +BusConnectionState ConnectionState
+        +bool IsConnected
+        +int SendCount
+        +int ReceiveCount
+        +event Action~string, BusConnectionState~ ConnectionStateChanged
+        +event Action~GroupEventArgs~ GroupMessageReceived
+        +event Action~string~ LogMessage
+        +event Action CountersChanged
+        +Task~bool~ ConnectIpTunneling(string ip, int port)
+        +Task~bool~ ConnectIpRouting(string localIp)
+        +Task~bool~ ConnectUsb(UsbDeviceDiscoveryResult device)
+        +Task Disconnect()
+        +Task~bool~ WriteGroupValue(string ga, object val, string dpt, string prio)
+        +Task~GroupValue~ ReadGroupValue(string ga, string prio)
+        +Task~bool~ RequestGroupValue(string ga, string prio)
+        +Task~bool~ RespondGroupValue(string ga, object val, string dpt, string prio)
+        +Task~List~ DiscoverIpDevices()
+        +List~UsbDeviceDiscoveryResult~ GetUsbDevices()
+    }
+
+    class DevicePointService {
+        -List~DevicePoint~ _points
+        -string _configDir
+        +event Action PointsChanged
+        +List~DevicePoint~ Points
+        +DevicePoint GetById(string id)
+        +List~DevicePoint~ GetByArea(string area)
+        +List~string~ GetAreas()
+        +void Add(DevicePoint point)
+        +void Update(DevicePoint point)
+        +void Remove(string id)
+        +void Load()
+        +void Save()
+        +void ImportJson(string filePath)
+        +void ExportJson(string filePath)
+        +DevicePoint FindByStatusAddress(string ga)
+    }
+
+    class ScheduleService {
+        -List~ScheduleTask~ _tasks
+        -List~Scene~ _scenes
+        -DispatcherTimer _timer
+        -KnxService _knx
+        -DevicePointService _devicePoints
+        -LogService _logger
+        +event Action~ScheduleTask~ TaskTriggered
+        +List~ScheduleTask~ Tasks
+        +List~Scene~ Scenes
+        +void AddTask(ScheduleTask task)
+        +void RemoveTask(string id)
+        +void AddScene(Scene scene)
+        +void RemoveScene(string id)
+        +void ExecuteTask(ScheduleTask task)
+        +void ExecuteScene(Scene scene)
+        +string GetNextTriggerTime(ScheduleTask task)
+        +void Start()
+        +void Stop()
+        +void Load()
+        +void Save()
+        -void OnTimerTick(object, EventArgs)
+        -bool ShouldTrigger(ScheduleTask task, DateTime now)
+        -async Task ExecuteActions(List~TaskAction~ actions)
+    }
+
+    class HistoryService {
+        -string _historyDir
+        -Dictionary~string, List~HistoryRecord~~ _dailyCache
+        +void Record(HistoryRecord record)
+        +List~HistoryRecord~ Query(string pointName, string area, DateTime start, DateTime end)
+        +void ExportCsv(string filePath, List~HistoryRecord~ records)
+        -void FlushToFile(DateTime date)
+        -List~HistoryRecord~ LoadFromFile(string dateStr)
+    }
+
+    class LogService {
+        -ObservableCollection~LogEntry~ _logs
+        +ObservableCollection~LogEntry~ Logs
+        +event Action~LogEntry~ OnLogAdded
+        +void Log(LogCategory category, LogLevel level, string message)
+        +void OnKnxLog(string message)
+        +List~LogEntry~ Filter(LogCategory? cat, LogLevel? lvl, DateTime start, DateTime end, string keyword)
+        +void Export(string filePath, List~LogEntry~ entries)
+        +void Clear()
+    }
+
+    class StatusManager {
+        -KnxService _knx
+        -DevicePointService _devicePoints
+        -HistoryService _history
+        -LogService _logger
+        +void Start()
+        +void Stop()
+        -void OnGroupMessageReceived(GroupEventArgs e)
+        -void UpdatePointStatus(DevicePoint point, GroupValue value)
+    }
+
+    %% ==================== 视图（页面） ====================
+
+    class MainWindow {
+        -KnxService _knx
+        -DevicePointService _devicePoints
+        -ScheduleService _schedules
+        -HistoryService _history
+        -LogService _logger
+        -StatusManager _statusManager
+        -Dictionary~string, UserControl~ _pages
+        +void ShowPage(string pageKey)
+        -void ToggleDebugNav()
+        -void OnLogAdded(LogEntry entry)
+        -void OnCountersChanged()
+        -void SaveSettings()
+        -void LoadSettings()
+    }
+
+    class ControlPage {
+        -KnxService _knx
+        -DevicePointService _devicePoints
+        -LogService _logger
+        -StatusManager _statusManager
+        -string _areaFilter
+        +void RefreshCards()
+        -void OnCardControl(DevicePoint point, string value)
+        -void OnConnectionStateChanged(string, BusConnectionState)
+    }
+
+    class DevicePointsPage {
+        -DevicePointService _devicePoints
+        -KnxService _knx
+        -LogService _logger
+        +void AddPoint()
+        +void DeleteSelected()
+        +void ReadSelected()
+        +void ImportJson()
+        +void ExportJson()
+    }
+
+    class TaskPage {
+        -ScheduleService _schedules
+        -DevicePointService _devicePoints
+        -LogService _logger
+        +void AddTask()
+        +void DeleteTask()
+        +void ExecuteTaskNow()
+        +void AddScene()
+        +void CallScene(Scene scene)
+    }
+
+    class HistoryPage {
+        -HistoryService _history
+        -DevicePointService _devicePoints
+        +void Query()
+        +void ExportCsv()
+        -void RenderChart(List~HistoryRecord~ records)
+    }
+
+    class LogPage {
+        -LogService _logger
+        +void Query()
+        +void Export()
+        +void TogglePause()
+        +void Clear()
+    }
+
+    %% ==================== 关系 ====================
+
+    DevicePoint --> DeviceType
+    ScheduleTask --> TriggerType
+    ScheduleTask --> TaskAction : contains
+    Scene --> TaskAction : contains
+    LogEntry --> LogCategory
+    LogEntry --> LogLevel
+
+    ScheduleService --> KnxService : uses
+    ScheduleService --> DevicePointService : uses
+    ScheduleService --> LogService : uses
+
+    StatusManager --> KnxService : subscribes
+    StatusManager --> DevicePointService : queries
+    StatusManager --> HistoryService : records
+    StatusManager --> LogService : logs
+
+    LogService ..> KnxService : subscribes LogMessage
+
+    MainWindow --> KnxService : owns
+    MainWindow --> DevicePointService : owns
+    MainWindow --> ScheduleService : owns
+    MainWindow --> HistoryService : owns
+    MainWindow --> LogService : owns
+    MainWindow --> StatusManager : owns
+
+    ControlPage --> KnxService
+    ControlPage --> DevicePointService
+    ControlPage --> StatusManager
+    DevicePointsPage --> DevicePointService
+    DevicePointsPage --> KnxService
+    TaskPage --> ScheduleService
+    TaskPage --> DevicePointService
+    HistoryPage --> HistoryService
+    HistoryPage --> DevicePointService
+    LogPage --> LogService

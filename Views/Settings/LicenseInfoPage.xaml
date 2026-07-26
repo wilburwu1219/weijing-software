@@ -1,0 +1,61 @@
+﻿<UserControl x:Class="KnxDebugger.Views.Settings.LicenseInfoPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Brand.Bg}">
+    <StackPanel Margin="24">
+        <TextBlock Text="{DynamicResource Auth.LicenseInfo}" Style="{StaticResource HeaderLabel}"/>
+
+        <Border Style="{StaticResource CardBorder}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource Auth.LicenseId}"
+                           Style="{StaticResource LabelText}" Margin="0,6"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="txtLicenseId"
+                           Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" Margin="0,6"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource Auth.LicensedTo}"
+                           Style="{StaticResource LabelText}" Margin="0,6"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="txtLicensedTo"
+                           Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" Margin="0,6"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource Auth.Mode}"
+                           Style="{StaticResource LabelText}" Margin="0,6"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="txtMode"
+                           Foreground="{DynamicResource Brand.Success}" FontSize="13" FontWeight="Bold" Margin="0,6"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="{DynamicResource Auth.IssuedAt}"
+                           Style="{StaticResource LabelText}" Margin="0,6"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="txtIssuedAt"
+                           Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" Margin="0,6"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="{DynamicResource Auth.ExpiresAt}"
+                           Style="{StaticResource LabelText}" Margin="0,6"/>
+                <TextBlock Grid.Row="4" Grid.Column="1" x:Name="txtExpiresAt"
+                           Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" Margin="0,6"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="{DynamicResource Auth.Features}"
+                           Style="{StaticResource LabelText}" Margin="0,6"/>
+                <TextBlock Grid.Row="5" Grid.Column="1" x:Name="txtFeatures"
+                           Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" Margin="0,6" TextWrapping="Wrap"/>
+
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="{DynamicResource Auth.Message}"
+                           Style="{StaticResource LabelText}" Margin="0,6"/>
+                <TextBlock Grid.Row="6" Grid.Column="1" x:Name="txtMessage"
+                           Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" Margin="0,6" TextWrapping="Wrap"/>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>

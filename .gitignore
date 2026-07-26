@@ -1,0 +1,30 @@
+# Build results
+bin/
+obj/
+artifacts/
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+
+# Visual Studio / Rider / VS Code
+*.user
+*.suo
+*.userprefs
+*.sln.docstates
+.vs/
+.idea/
+*.swp
+
+# NuGet
+packages/
+*.nupkg
+
+# Logs & temp
+*.log
+*.tmp
+*.cache
+AppData/
+
+# Local config that may contain secrets
+*.local.json
+secrets.json

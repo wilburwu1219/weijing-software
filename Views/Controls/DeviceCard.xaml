@@ -1,0 +1,36 @@
+<UserControl x:Class="KnxDebugger.Views.Controls.DeviceCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="200" Height="170"
+             Background="{DynamicResource Brand.Surface}">
+    <Border CornerRadius="6" BorderBrush="{DynamicResource Brand.Border}" BorderThickness="1">
+        <Grid Margin="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>   <!-- 批量选择 + 设备名称 -->
+                <RowDefinition Height="*"/>      <!-- 控制区域 -->
+                <RowDefinition Height="Auto"/>   <!-- 状态值 -->
+            </Grid.RowDefinitions>
+
+            <!-- 批量选择 + 设备名称 -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <CheckBox x:Name="chkSelect" Grid.Column="0" Visibility="Collapsed"
+                          VerticalAlignment="Center" Checked="ChkSelect_Changed" Unchecked="ChkSelect_Changed"/>
+                <TextBlock x:Name="txtDeviceName" Grid.Column="1"
+                           Text="--" Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" FontWeight="Bold"
+                           TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- 控制区域（动态填充） -->
+            <StackPanel x:Name="controlPanel" Grid.Row="1" Margin="0,4"/>
+
+            <!-- 状态值 -->
+            <TextBlock x:Name="txtStatusValue" Grid.Row="2"
+                       Text="--" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="11"
+                       HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+        </Grid>
+    </Border>
+</UserControl>

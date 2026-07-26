@@ -1,0 +1,74 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- ====================================================================
+         语义画刷字典（Semantic）
+         —— 集中定义所有 Brand.* 语义键，浅/深主题只覆盖中性键。
+         规则：所有 XAML 一律 DynamicResource 引用这里的键，禁止硬编码 hex。
+         本字典提供“浅色默认值”；Theme.Light / Theme.Dark 会覆盖中性键（Bg/Surface/Text*/Border/Control*/Input*）。
+         ==================================================================== -->
+
+    <!-- ==================== 品牌色（深浅一致） ==================== -->
+    <SolidColorBrush x:Key="Brand.Primary" Color="#1565C0"/>
+    <SolidColorBrush x:Key="Brand.PrimaryLight" Color="#42A5F5"/>
+    <SolidColorBrush x:Key="Brand.PrimaryDark" Color="#0D47A1"/>
+    <SolidColorBrush x:Key="Brand.Secondary" Color="#7BC96F"/>
+    <SolidColorBrush x:Key="Brand.Accent" Color="#E8B84C"/>
+    <!-- 品牌色对应的 Color 资源：供 GradientStop 等需要 Color（而非 Brush）的场景引用 -->
+    <Color x:Key="Brand.PrimaryColor">#1565C0</Color>
+    <Color x:Key="Brand.PrimaryLightColor">#42A5F5</Color>
+    <Color x:Key="Brand.PrimaryDarkColor">#0D47A1</Color>
+    <!-- RGB 调色控件预设色（深浅一致） -->
+    <SolidColorBrush x:Key="Brand.RgbRed" Color="#D9534F"/>
+    <SolidColorBrush x:Key="Brand.RgbGreen" Color="#5CB85C"/>
+    <SolidColorBrush x:Key="Brand.RgbBlue" Color="#5B8FD9"/>
+    <!-- 品牌色之上的文字（主按钮/选中态），深浅一致为白 -->
+    <SolidColorBrush x:Key="Brand.OnPrimary" Color="#FFFFFF"/>
+    <!-- 对应 Brand.OnPrimary 的 Color 资源：供需要 Color（而非 Brush）或需叠加 Opacity 的场景引用 -->
+    <Color x:Key="Brand.OnPrimaryColor">#FFFFFF</Color>
+
+    <!-- ==================== 中性色（浅色默认值，深主题覆盖） ==================== -->
+    <SolidColorBrush x:Key="Brand.Bg" Color="#F5F8F7"/>
+    <SolidColorBrush x:Key="Brand.BgAlt" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brand.Surface" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brand.TextPrimary" Color="#1A2B33"/>
+    <SolidColorBrush x:Key="Brand.TextSecondary" Color="#4A5A66"/>
+    <SolidColorBrush x:Key="Brand.Border" Color="#D8E2E0"/>
+
+    <!-- ==================== 控件/输入（浅色默认值，深主题覆盖） ==================== -->
+    <SolidColorBrush x:Key="Brand.ControlBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brand.ControlFg" Color="#1A2B33"/>
+    <SolidColorBrush x:Key="Brand.InputBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brand.InputFg" Color="#1A2B33"/>
+
+    <!-- ==================== 状态色（深浅一致） ==================== -->
+    <SolidColorBrush x:Key="Brand.Danger" Color="#E0455E"/>
+    <SolidColorBrush x:Key="Brand.Success" Color="#1E9E5A"/>
+    <SolidColorBrush x:Key="Brand.Warning" Color="#E8A33C"/>
+
+    <!-- ==================== 交互态辅助键（深浅覆盖） ==================== -->
+    <SolidColorBrush x:Key="Brand.Hover" Color="#E8F0EE"/>
+    <SolidColorBrush x:Key="Brand.Pressed" Color="#D2E3E0"/>
+    <SolidColorBrush x:Key="Brand.ControlDisabled" Color="#E2E8E6"/>
+    <SolidColorBrush x:Key="Brand.TextDisabled" Color="#9AA8AE"/>
+    <SolidColorBrush x:Key="Brand.MenuBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brand.MenuBorder" Color="#D8E2E0"/>
+
+    <!-- ==================== 图表 / 数据系列色（深浅一致） ==================== -->
+    <SolidColorBrush x:Key="Brand.Chart1" Color="#42A5F5"/>
+    <SolidColorBrush x:Key="Brand.Chart2" Color="#26C6DA"/>
+    <SolidColorBrush x:Key="Brand.Chart3" Color="#66BB6A"/>
+    <SolidColorBrush x:Key="Brand.Chart4" Color="#FFA726"/>
+    <SolidColorBrush x:Key="Brand.Chart5" Color="#AB47BC"/>
+    <SolidColorBrush x:Key="Brand.Chart6" Color="#EF5350"/>
+    <!-- 模态遮罩（半透明黑，深浅一致） -->
+    <SolidColorBrush x:Key="Brand.Overlay" Color="#80000000"/>
+
+    <!-- ==================== 应用文案 ==================== -->
+    <sys:String x:Key="App.Title">蔚境智控中控软件</sys:String>
+    <sys:String x:Key="App.Subtitle">Weijing Smart Control</sys:String>
+    <!-- LOGO 路径：默认空，由 ThemeService 运行时覆盖为 BitmapImage -->
+    <sys:String x:Key="Brand.LogoPath"></sys:String>
+
+</ResourceDictionary>

@@ -1,0 +1,2 @@
+src/WeijingControl.Api/appsettings.json: [123, 10, 32]
+src/WeijingControl.Api/appsettings.Docker.json: [123, 10, 32]

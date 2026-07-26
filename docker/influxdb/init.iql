@@ -1,0 +1,87 @@
+#!/bin/bash
+# =============================================================================
+# InfluxDB 2.x Bucket 初始化脚本
+# =============================================================================
+# 在 InfluxDB 容器首次启动后执行，创建蔚境智控所需的三个 Bucket。
+# 主 Bucket（weijing）由 Docker 环境变量 DOCKER_INFLUXDB_INIT_BUCKET 自动创建，
+# 此脚本创建额外的两个 Bucket。
+#
+# 使用方式（docker-compose.yml 中挂载到 /docker-entrypoint-initdb.d/）：
+#   volumes:
+#     - ./docker/influxdb/init.iql:/docker-entrypoint-initdb.d/init.sh:ro
+#
+# 环境变量（由 InfluxDB Docker 镜像自动设置）：
+#   DOCKER_INFLUXDB_INIT_ORG      — 组织名
+#   DOCKER_INFLUXDB_INIT_USERNAME — 管理员用户名
+#   DOCKER_INFLUXDB_INIT_PASSWORD — 管理员密码
+#   INFLUXDB_TOKEN                — 初始化后自动生成的 Admin Token
+# =============================================================================
+
+set -e
+
+echo "============================================"
+echo "  InfluxDB Bucket 初始化"
+echo "============================================"
+
+# 等待 InfluxDB 完全启动
+echo "等待 InfluxDB 服务就绪..."
+until influx ping --host http://localhost:8086 2>/dev/null; do
+  sleep 2
+done
+echo "InfluxDB 服务已就绪。"
+
+# 获取 Admin Token（从初始化配置中读取）
+ADMIN_TOKEN="${INFLUXDB_TOKEN:-${DOCKER_INFLUXDB_INIT_ADMIN_TOKEN:-}}"
+ORG="${DOCKER_INFLUXDB_INIT_ORG:-weijing}"
+
+if [ -z "$ADMIN_TOKEN" ]; then
+  echo "警告: 未找到 Admin Token，尝试使用用户名密码认证..."
+  # 尝试通过用户名密码创建 Token
+  ADMIN_TOKEN=$(influx auth create --org "$ORG" --all-access \
+    --user "$DOCKER_INFLUXDB_INIT_USERNAME" \
+    --password "$DOCKER_INFLUXDB_INIT_PASSWORD" \
+    --host http://localhost:8086 2>/dev/null | awk '/Token/ {print $2}' || echo "")
+fi
+
+if [ -z "$ADMIN_TOKEN" ]; then
+  echo "错误: 无法获取 Admin Token，Bucket 创建失败。"
+  exit 1
+fi
+
+# 创建 KNX 报文日志 Bucket（保留 1095 天 = 3 年）
+echo "创建 Bucket: weijing_knx (保留 1095 天)..."
+influx bucket create \
+  --name weijing_knx \
+  --retention 1095d \
+  --org "$ORG" \
+  --token "$ADMIN_TOKEN" \
+  --host http://localhost:8086 2>/dev/null || echo "  Bucket weijing_knx 已存在或创建跳过"
+
+# 创建能耗数据 Bucket（保留 1095 天 = 3 年）
+echo "创建 Bucket: weijing_energy (保留 1095 天)..."
+influx bucket create \
+  --name weijing_energy \
+  --retention 1095d \
+  --org "$ORG" \
+  --token "$ADMIN_TOKEN" \
+  --host http://localhost:8086 2>/dev/null || echo "  Bucket weijing_energy 已存在或创建跳过"
+
+# 创建设备状态 Bucket（保留 90 天）
+echo "创建 Bucket: weijing_status (保留 90 天)..."
+influx bucket create \
+  --name weijing_status \
+  --retention 90d \
+  --org "$ORG" \
+  --token "$ADMIN_TOKEN" \
+  --host http://localhost:8086 2>/dev/null || echo "  Bucket weijing_status 已存在或创建跳过"
+
+echo "============================================"
+echo "  InfluxDB Bucket 初始化完成"
+echo "============================================"
+
+# 列出所有 Bucket 确认
+echo "当前 Bucket 列表:"
+influx bucket list \
+  --org "$ORG" \
+  --token "$ADMIN_TOKEN" \
+  --host http://localhost:8086 2>/dev/null || echo "  (无法列出 Bucket)"

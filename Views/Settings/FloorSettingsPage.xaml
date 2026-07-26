@@ -1,0 +1,50 @@
+﻿<UserControl x:Class="KnxDebugger.Views.Settings.FloorSettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Brand.Bg}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="{DynamicResource Space.FloorTitle}"
+                   Style="{StaticResource HeaderLabel}"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="{DynamicResource Space.FilterArea}"
+                       Style="{StaticResource LabelText}" Margin="0,0,8,0"/>
+            <ComboBox x:Name="cmbAreaFilter" Grid.Column="1"
+                      Style="{StaticResource InputCombo}"
+                      DisplayMemberPath="Name" SelectedValuePath="Id"
+                      SelectionChanged="CmbAreaFilter_SelectionChanged"/>
+            <StackPanel Grid.Column="3" Orientation="Horizontal">
+                <Button Content="{DynamicResource Space.Add}" Style="{StaticResource PrimaryButton}"
+                        Click="BtnAdd_Click" Margin="0,0,8,0"/>
+                <Button Content="{DynamicResource Space.Edit}" Style="{StaticResource PrimaryButton}"
+                        Click="BtnEdit_Click" Margin="0,0,8,0"/>
+                <Button Content="{DynamicResource Space.Delete}" Style="{StaticResource DangerButton}"
+                        Click="BtnDelete_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <DataGrid x:Name="dgFloors" Grid.Row="2"
+                  Style="{StaticResource DataGridStyle}"
+                  ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                  IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{DynamicResource Space.ColName}" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="{DynamicResource Space.ColLevel}" Binding="{Binding LevelIndex}" Width="100"/>
+                <DataGridTextColumn Header="{DynamicResource Space.ColOrder}" Binding="{Binding OrderIndex}" Width="80"/>
+                <DataGridTextColumn Header="{DynamicResource Space.ColArea}" Binding="{Binding AreaName}" Width="1.5*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

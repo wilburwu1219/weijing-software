@@ -1,0 +1,5 @@
+﻿C:/Users/Administrator/WorkBuddy/2026-05-26-09-23-23/knx-debugger-wpf/artifacts6/bin/WeijingControl.Core/debug/WeijingControl.Core.dll  EXISTS  mtime=07/23/2026 18:53:38
+C:/Users/Administrator/WorkBuddy/2026-05-26-09-23-23/knx-debugger-wpf/artifacts6/bin/WeijingControl.Api/debug/WeijingControl.Api.dll  EXISTS  mtime=07/23/2026 18:54:45
+C:/Users/Administrator/WorkBuddy/2026-05-26-09-23-23/knx-debugger-wpf/artifacts6/obj/WeijingControl.Api.Tests/debug/MvcTestingAppManifest.json  EXISTS  mtime=07/23/2026 19:02:46
+C:/Users/Administrator/WorkBuddy/2026-05-26-09-23-23/knx-debugger-wpf/artifacts6/bin/WeijingControl.Api.Tests/debug/WeijingControl.Api.Tests.dll  MISSING
+NOW=07/23/2026 19:15:34

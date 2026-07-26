@@ -1,0 +1,202 @@
+classDiagram
+    class Area {
+        +string Id
+        +string Name
+        +string Code
+        +string Description
+        +int OrderIndex
+    }
+    class Floor {
+        +string Id
+        +string AreaId
+        +string Name
+        +int LevelIndex
+        +int OrderIndex
+    }
+    class Room {
+        +string Id
+        +string AreaId
+        +string FloorId
+        +string Name
+        +string Code
+        +double AreaM2
+        +int OrderIndex
+    }
+    class DevicePoint {
+        +string Id
+        +string Name
+        +DeviceType DeviceType
+        +string ControlAddress
+        +string StatusAddress
+        +string Area
+        +string Room
+        +string FloorId
+        +bool Enabled
+        +string CurrentValue
+    }
+    class ControlPageConfig {
+        +string Id
+        +string SpaceId
+        +string Name
+        +string BackgroundImage
+        +double CanvasWidth
+        +double CanvasHeight
+        +List~WidgetConfig~ Widgets
+    }
+    class WidgetConfig {
+        +string Id
+        +string DevicePointId
+        +WidgetKind Kind
+        +double X
+        +double Y
+        +double Width
+        +double Height
+        +double Rotation
+        +int ZIndex
+        +string Label
+        +bool Locked
+    }
+    class WidgetKind {
+        <<enum>>
+        Light
+        Dimmer
+        ColorTemp
+        Rgb
+        Rgbcw
+        Hvac
+        Curtain
+        Sensor
+        Scene
+        Presence
+        AirQuality
+        Meter
+    }
+    class ObservableObject {
+        <<base CTK>>
+    }
+    class SpaceNodeViewModel {
+        +string Id
+        +string Name
+        +SpaceNodeType NodeType
+        +ObservableCollection~SpaceNodeViewModel~ Children
+        +bool IsSelected
+        +bool IsExpanded
+        +ICommand AddCommand
+        +ICommand EditCommand
+        +ICommand CopyCommand
+        +ICommand DeleteCommand
+    }
+    class ControlPageViewModel {
+        +ObservableCollection~SpaceNodeViewModel~ TreeNodes
+        +SpaceNodeViewModel SelectedNode
+        +CanvasViewModel Canvas
+        +PageManageViewModel PageManage
+        +bool IsDesignMode
+        +bool IsConnected
+        +ICommand LoadSelectedPageCommand
+        +ICommand ToggleModeCommand
+        +ICommand OpenPageManageCommand
+        +void OnSpacesChanged()
+    }
+    class CanvasViewModel {
+        +double Scale
+        +double OffsetX
+        +double OffsetY
+        +double CanvasWidth
+        +double CanvasHeight
+        +string BackgroundImage
+        +ObservableCollection~WidgetViewModel~ Widgets
+        +ICommand ZoomInCommand
+        +ICommand ZoomOutCommand
+        +ICommand ResetViewCommand
+        +ICommand FullscreenCommand
+        +void Pan(dx, dy)
+        +void ZoomTo(pt, factor)
+        +void LoadConfig(ControlPageConfig cfg)
+    }
+    class WidgetViewModel {
+        +string Id
+        +WidgetKind Kind
+        +double X
+        +double Y
+        +double Width
+        +double Height
+        +bool IsSelected
+        +string Label
+        +string CurrentState
+        +ICommand ControlCommand
+        +ICommand SelectCommand
+    }
+    class PageManageViewModel {
+        +ObservableCollection~Area~ Areas
+        +ObservableCollection~Floor~ Floors
+        +ObservableCollection~Room~ Rooms
+        +ICommand AddBuildingCommand
+        +ICommand EditBuildingCommand
+        +ICommand DeleteBuildingCommand
+        +ICommand CopyBuildingCommand
+        +ICommand AddFloorCommand
+        +ICommand AddRoomCommand
+        +void RefreshFromSpaceService()
+    }
+    class PermissionService {
+        +bool IsAdministrator
+        +EditMode Mode
+        +bool CanDesign
+        +bool CanControl
+        +event Action ModeChanged
+        +void SetMode(EditMode m)
+    }
+    class EditMode {
+        <<enum>>
+        Design
+        Operate
+    }
+    class SpaceService {
+        +IEnumerable~Area~ GetAreas()
+        +IEnumerable~Floor~ GetFloors(areaId)
+        +IEnumerable~Room~ GetRooms(floorId, areaId)
+        +void AddArea(a)
+        +void AddFloor(f)
+        +void AddRoom(r)
+        +void DeleteArea(id)
+        +void DeleteFloor(id)
+        +void DeleteRoom(id)
+        +event Action SpacesChanged
+    }
+    class ControlPageService {
+        +IEnumerable~ControlPageConfig~ GetAll()
+        +ControlPageConfig GetBySpaceId(id)
+        +void Save(ControlPageConfig cfg)
+        +void Delete(id)
+        +event Action ConfigsChanged
+    }
+    class ThemeService {
+        +void SwitchMode(mode)
+        +event Action ThemeChanged
+    }
+    class AuthService {
+        +UserInfo CurrentUser
+    }
+
+    Area "1" *-- "0..*" Floor : contains
+    Floor "1" *-- "0..*" Room : contains
+    ControlPageConfig "1" *-- "0..*" WidgetConfig : has
+    Room "1" ..> "0..1" ControlPageConfig : configured by
+    DevicePoint "1" ..> "0..*" WidgetConfig : referenced by
+
+    ObservableObject <|-- SpaceNodeViewModel
+    ObservableObject <|-- ControlPageViewModel
+    ObservableObject <|-- CanvasViewModel
+    ObservableObject <|-- WidgetViewModel
+    ObservableObject <|-- PageManageViewModel
+
+    SpaceNodeViewModel "1" *-- "0..*" SpaceNodeViewModel : children
+    ControlPageViewModel o-- CanvasViewModel : owns
+    ControlPageViewModel o-- PageManageViewModel : owns
+    ControlPageViewModel ..> SpaceService : reads
+    ControlPageViewModel ..> ControlPageService : reads
+    ControlPageViewModel ..> PermissionService : queries
+    CanvasViewModel "1" *-- "0..*" WidgetViewModel : holds
+    PageManageViewModel ..> SpaceService : CRUD
+    PermissionService ..> AuthService : wraps

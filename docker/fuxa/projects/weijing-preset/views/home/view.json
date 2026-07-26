@@ -1,0 +1,150 @@
+{
+  "id": "home",
+  "name": "主视图",
+  "type": "view",
+  "zoom": 1,
+  "background": "#101021",
+  "items": [
+    {
+      "id": "bg-floorplan",
+      "name": "楼层平面图",
+      "type": "image",
+      "position": { "x": 40, "y": 40 },
+      "size": { "width": 1200, "height": 640 },
+      "rotation": 0,
+      "zindex": 0,
+      "visible": true,
+      "locked": false,
+      "properties": {
+        "src": "assets/floorplan.svg",
+        "fill": "#1a1a2e"
+      },
+      "bindings": []
+    },
+    {
+      "id": "dev-light-1",
+      "name": "客厅主灯",
+      "type": "button",
+      "position": { "x": 120, "y": 120 },
+      "size": { "width": 140, "height": 64 },
+      "rotation": 0,
+      "zindex": 1,
+      "visible": true,
+      "locked": false,
+      "properties": {
+        "text": "客厅主灯",
+        "onColor": "#4caf50",
+        "offColor": "#444"
+      },
+      "actions": {},
+      "bindings": [
+        {
+          "id": "light-status",
+          "type": "mqtt",
+          "topic": "weijing/status/gateway-001/1/0/1",
+          "signal": "value",
+          "options": { "retain": true }
+        },
+        {
+          "id": "light-ctrl",
+          "type": "mqtt",
+          "topic": "weijing/control/gateway-001/1/0/1",
+          "signal": "set"
+        }
+      ]
+    },
+    {
+      "id": "dev-hvac-1",
+      "name": "客厅空调",
+      "type": "slider",
+      "position": { "x": 120, "y": 220 },
+      "size": { "width": 240, "height": 60 },
+      "rotation": 0,
+      "zindex": 1,
+      "visible": true,
+      "locked": false,
+      "properties": {
+        "text": "客厅空调 (℃)",
+        "min": 16,
+        "max": 30,
+        "step": 0.5,
+        "unit": "℃"
+      },
+      "actions": {},
+      "bindings": [
+        {
+          "id": "hvac-status",
+          "type": "mqtt",
+          "topic": "weijing/status/gateway-001/1/0/2",
+          "signal": "value",
+          "options": { "retain": true }
+        },
+        {
+          "id": "hvac-ctrl",
+          "type": "mqtt",
+          "topic": "weijing/control/gateway-001/1/0/2",
+          "signal": "set"
+        }
+      ]
+    },
+    {
+      "id": "dev-curtain-1",
+      "name": "客厅窗帘",
+      "type": "button",
+      "position": { "x": 420, "y": 120 },
+      "size": { "width": 140, "height": 64 },
+      "rotation": 0,
+      "zindex": 1,
+      "visible": true,
+      "locked": false,
+      "properties": {
+        "text": "客厅窗帘",
+        "onColor": "#2196f3",
+        "offColor": "#444"
+      },
+      "actions": {},
+      "bindings": [
+        {
+          "id": "curtain-status",
+          "type": "mqtt",
+          "topic": "weijing/status/gateway-001/1/0/3",
+          "signal": "value",
+          "options": { "retain": true }
+        },
+        {
+          "id": "curtain-ctrl",
+          "type": "mqtt",
+          "topic": "weijing/control/gateway-001/1/0/3",
+          "signal": "set"
+        }
+      ]
+    },
+    {
+      "id": "dev-air-1",
+      "name": "客厅空气质量",
+      "type": "gauge",
+      "position": { "x": 420, "y": 220 },
+      "size": { "width": 220, "height": 160 },
+      "rotation": 0,
+      "zindex": 1,
+      "visible": true,
+      "locked": false,
+      "properties": {
+        "text": "空气质量 (CO₂ ppm)",
+        "min": 0,
+        "max": 2000,
+        "unit": "ppm"
+      },
+      "actions": {},
+      "bindings": [
+        {
+          "id": "air-status",
+          "type": "mqtt",
+          "topic": "weijing/status/gateway-001/1/0/4",
+          "signal": "value",
+          "options": { "retain": true }
+        }
+      ]
+    }
+  ]
+}

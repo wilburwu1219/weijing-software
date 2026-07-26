@@ -1,0 +1,31 @@
+{
+    "gui-server-port": 1881,
+    "rest-server-port": 1882,
+    "socket-server-port": 1883,
+    "web-server-port": 1881,
+    "ssl": false,
+    "ssl-key": null,
+    "ssl-cert": null,
+    "authentication": {
+        "enabled": true,
+        "users": [
+            {
+                "name": "admin",
+                "password": "admin",
+                "root": true,
+                "groups": [],
+                "show": true,
+                "lang": "zh"
+            }
+        ]
+    },
+    "settings": {
+        "check-versions": false,
+        "gui-default-view": "mainView",
+        "gui-gauge-background": "#1a1a2e",
+        "storage-retention": 0,
+        "log-level": "info"
+    },
+    "devices": [],
+    "connections": []
+}

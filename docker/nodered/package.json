@@ -1,0 +1,22 @@
+{
+    "name": "weijing-nodered",
+    "version": "3.0.0",
+    "description": "蔚境智控 v3 — Node-RED 流程配置和额外依赖",
+    "private": true,
+    "dependencies": {
+        "node-red-contrib-influxdb": "^0.7.0",
+        "node-red-contrib-mqtt-broker": "^0.2.3",
+        "node-red-contrib-credentials": "^0.2.1",
+        "node-red-node-base64": "^0.3.0",
+        "node-red-node-email": "^1.18.4",
+        "node-red-node-feedparser": "^0.3.0",
+        "node-red-node-sentiment": "^0.1.6",
+        "node-red-node-tail": "^0.4.1"
+    },
+    "node-red": {
+        "settings": {
+            "flowFile": "flows.json",
+            "credentialsFile": "flows_cred.json"
+        }
+    }
+}

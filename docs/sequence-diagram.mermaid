@@ -1,0 +1,142 @@
+%% ============================================================
+%% KNX 智能照明中控软件 — 关键时序图
+%% ============================================================
+
+%% ---------- 时序图 1：控制页面下发控制指令 ----------
+
+sequenceDiagram
+    autonumber
+    participant U as 用户
+    participant CP as ControlPage
+    participant DP as DevicePoint
+    participant KX as KnxService
+    participant LS as LogService
+    participant Bus as KNX 总线
+
+    U->>CP: 点击开关 / 拖动滑条 / 选颜色
+    CP->>CP: 检查 _knx.IsConnected
+    alt 未连接
+        CP-->>U: 显示"未连接"提示，控件禁用
+    else 已连接
+        CP->>DP: 读取 point.ControlAddress, point.DptType
+        CP->>KX: WriteGroupValue(controlAddr, value, dptType, "Low")
+        KX->>KX: DptDecoder.Encode(value, dptType) → GroupValue
+        KX->>KX: SendCount++; CountersChanged?.Invoke()
+        KX->>Bus: _bus.WriteGroupValueAsync(ga, gv, prio, ct)
+        KX->>LS: LogMessage?.Invoke("Write GA <- val (dpt)")
+        LS->>LS: 创建 LogEntry(Bus, Info, msg)
+        LS->>LS: 添加到 _logs 集合
+        Bus-->>KX: 发送确认
+        KX-->>CP: return true
+        CP->>CP: 乐观更新卡片显示
+    end
+
+%% ---------- 时序图 2：总线报文 → 状态更新 → 历史记录 ----------
+
+sequenceDiagram
+    autonumber
+    participant Bus as KNX 总线
+    participant KX as KnxService
+    participant SM as StatusManager
+    participant DPS as DevicePointService
+    participant CP as ControlPage
+    participant HS as HistoryService
+    participant MP as MonitorPage
+
+    Bus->>KX: GroupMessageReceived 事件触发
+    KX->>KX: ReceiveCount++; CountersChanged?.Invoke()
+    KX->>SM: GroupMessageReceived?.Invoke(e)
+    KX->>MP: GroupMessageReceived?.Invoke(e)
+
+    MP->>MP: 构建 BusLogEntry, 添加到 DataGrid
+
+    SM->>DPS: FindByStatusAddress(e.DestinationAddress)
+    alt 匹配到 DevicePoint
+        SM->>SM: DptDecoder.Decode(e.Value, point.DptType)
+        SM->>DPS: point.CurrentValue = decodedValue
+        Note over DPS: INotifyPropertyChanged 自动通知 UI
+        DPS->>CP: PropertyChanged 事件传播
+        CP->>CP: 卡片状态自动刷新（数据绑定）
+
+        SM->>HS: Record(HistoryRecord)
+        HS->>HS: 添加到内存缓存 _dailyCache
+        alt 缓存达到阈值 或 距上次刷新 >5秒
+            HS->>HS: FlushToFile(date)
+            HS->>HS: 写入 history/YYYY-MM-DD.json
+        end
+        SM->>SM: LogService.Log(System, Info, "状态更新")
+    else 无匹配点位
+        SM->>SM: 忽略（非受控设备）
+    end
+
+%% ---------- 时序图 3：定时任务触发 ----------
+
+sequenceDiagram
+    autonumber
+    participant Timer as DispatcherTimer (1min)
+    participant SS as ScheduleService
+    participant ST as ScheduleTask
+    participant DPS as DevicePointService
+    participant KX as KnxService
+    participant LS as LogService
+    participant Bus as KNX 总线
+
+    Timer->>SS: OnTimerTick(sender, e)
+
+    loop 遍历所有 Enabled 的 ScheduleTask
+        SS->>SS: ShouldTrigger(task, DateTime.Now)
+        alt Daily 且当前 HH:mm 匹配
+            SS->>SS: 标记为待执行
+        else Weekly 且星期匹配 且 HH:mm 匹配
+            SS->>SS: 标记为待执行
+        else Once 且 yyyy-MM-dd HH:mm 匹配
+            SS->>SS: 标记为待执行 + 禁用任务
+        else 不匹配
+            SS->>SS: 跳过
+        end
+    end
+
+    alt 有待执行任务
+        SS->>LS: Log(System, Info, "定时任务触发: task.Name")
+        SS->>LS: TaskTriggered?.Invoke(task)
+
+        loop 遍历 task.Actions
+            SS->>DPS: GetById(action.PointId)
+            DPS-->>SS: DevicePoint
+            SS->>KX: WriteGroupValue(point.ControlAddress, action.TargetValue, point.DptType)
+            KX->>KX: DptDecoder.Encode → GroupValue
+            KX->>Bus: WriteGroupValueAsync(ga, gv, prio)
+            KX->>LS: LogMessage?.Invoke("Write GA <- val")
+            Bus-->>KX: 确认
+            KX-->>SS: return true
+        end
+
+        SS->>SS: 更新 task.NextTriggerTime
+    end
+
+%% ---------- 时序图 4：场景一键调用 ----------
+
+sequenceDiagram
+    autonumber
+    participant U as 用户
+    participant TP as TaskPage
+    participant SS as ScheduleService
+    participant DPS as DevicePointService
+    participant KX as KnxService
+    participant Bus as KNX 总线
+
+    U->>TP: 点击场景"一键调用"按钮
+    TP->>SS: ExecuteScene(scene)
+    SS->>LS: Log(System, Info, "场景调用: scene.Name")
+
+    loop 遍历 scene.Actions (按列表顺序)
+        SS->>DPS: GetById(action.PointId)
+        DPS-->>SS: DevicePoint
+        SS->>KX: WriteGroupValue(point.ControlAddress, action.TargetValue, point.DptType)
+        KX->>Bus: WriteGroupValueAsync(ga, gv, prio)
+        KX-->>SS: return true
+        Note over SS: P0 固定 50ms 间隔；P2 可配置延迟
+    end
+
+    SS-->>TP: 调用完成
+    TP->>TP: 显示调用结果

@@ -1,0 +1,215 @@
+<UserControl x:Class="KnxDebugger.Views.EtsImportPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Brand.Bg}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ==================== 步骤指示器 ==================== -->
+        <Border Grid.Row="0" Background="{DynamicResource Brand.BgAlt}" BorderBrush="{DynamicResource Brand.Border}" BorderThickness="0,0,0,1" Padding="16,10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <StackPanel Orientation="Horizontal" x:Name="stepIndicators">
+                    <Border x:Name="step1Indicator" Background="{DynamicResource Brand.Primary}" CornerRadius="14" Width="28" Height="28">
+                        <TextBlock Text="1" Foreground="{DynamicResource Brand.InputBg}" FontSize="13" FontWeight="Bold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="step1Label" Text="{DynamicResource Ets.Step1}" Foreground="{DynamicResource Brand.Primary}"
+                               FontSize="12" VerticalAlignment="Center" Margin="8,0,24,0"/>
+                    <TextBlock Text="→" Foreground="{DynamicResource Brand.TextDisabled}" FontSize="14" VerticalAlignment="Center" Margin="0,0,24,0"/>
+                    <Border x:Name="step2Indicator" Background="{DynamicResource Brand.Border}" CornerRadius="14" Width="28" Height="28">
+                        <TextBlock Text="2" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="13" FontWeight="Bold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="step2Label" Text="{DynamicResource Ets.Step2}" Foreground="{DynamicResource Brand.TextSecondary}"
+                               FontSize="12" VerticalAlignment="Center" Margin="8,0,24,0"/>
+                    <TextBlock Text="→" Foreground="{DynamicResource Brand.TextDisabled}" FontSize="14" VerticalAlignment="Center" Margin="0,0,24,0"/>
+                    <Border x:Name="step3Indicator" Background="{DynamicResource Brand.Border}" CornerRadius="14" Width="28" Height="28">
+                        <TextBlock Text="3" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="13" FontWeight="Bold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="step3Label" Text="{DynamicResource Ets.Step3}" Foreground="{DynamicResource Brand.TextSecondary}"
+                               FontSize="12" VerticalAlignment="Center" Margin="8,0,24,0"/>
+                    <TextBlock Text="→" Foreground="{DynamicResource Brand.TextDisabled}" FontSize="14" VerticalAlignment="Center" Margin="0,0,24,0"/>
+                    <Border x:Name="step4Indicator" Background="{DynamicResource Brand.Border}" CornerRadius="14" Width="28" Height="28">
+                        <TextBlock Text="4" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="13" FontWeight="Bold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="step4Label" Text="{DynamicResource Ets.Step4}" Foreground="{DynamicResource Brand.TextSecondary}"
+                               FontSize="12" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ==================== 步骤内容区域 ==================== -->
+        <Grid Grid.Row="1" Margin="16,12">
+
+            <!-- Step 1: 文件选择 -->
+            <Grid x:Name="panelStep1" Visibility="Visible">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="500">
+                    <!-- 拖拽区域 -->
+                    <Border x:Name="dropArea" BorderBrush="{DynamicResource Brand.Primary}" BorderThickness="2" Background="{DynamicResource Brand.BgAlt}"
+                            CornerRadius="8" Height="160" Margin="0,0,0,16"
+                            AllowDrop="True" Drop="DropArea_Drop" DragOver="DropArea_DragOver" DragLeave="DropArea_DragLeave">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="📂" FontSize="40" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                            <TextBlock Text="{DynamicResource Ets.DropHint}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="14"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource Ets.SupportedFormats}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="11"
+                                       HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Button Style="{StaticResource PrimaryButton}" Content="{DynamicResource Ets.Browse}"
+                            Click="BtnBrowse_Click" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+                    <!-- 已选文件 -->
+                    <TextBlock x:Name="txtSelectedFile" Text="" Foreground="{DynamicResource Brand.Success}" FontSize="12"
+                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+
+                    <!-- knxkeys 密码 -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+                        <TextBlock Text="{DynamicResource Ets.KeysPassword}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="12"
+                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <PasswordBox x:Name="txtKeysPassword" Width="200"
+                                     Background="{DynamicResource Brand.InputBg}" Foreground="{DynamicResource Brand.TextSecondary}" BorderBrush="{DynamicResource Brand.Border}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Step 2: 解析预览 -->
+            <Grid x:Name="panelStep2" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 建筑结构树 -->
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Ets.BuildingStructure}" Foreground="{DynamicResource Brand.Primary}" FontSize="13"
+                                   FontWeight="Bold" Margin="0,0,0,8"/>
+                        <TreeView x:Name="buildingTree" Background="Transparent" BorderThickness="0" MaxHeight="400">
+                            <TreeView.ItemContainerStyle>
+                                <Style TargetType="TreeViewItem">
+                                    <Setter Property="Foreground" Value="{DynamicResource Brand.TextSecondary}"/>
+                                    <Setter Property="FontSize" Value="12"/>
+                                </Style>
+                            </TreeView.ItemContainerStyle>
+                        </TreeView>
+                    </StackPanel>
+                </Border>
+
+                <!-- 组地址表格 -->
+                <Border Grid.Column="1" Style="{StaticResource CardBorder}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="{DynamicResource Ets.GroupAddresses}" Foreground="{DynamicResource Brand.Primary}"
+                                   FontSize="13" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <DataGrid x:Name="dgPreview" Grid.Row="1" Style="{StaticResource DataGridStyle}"
+                                  ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                                  AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                                  BorderThickness="1" FontSize="11">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{DynamicResource Ets.ColAddress}" Binding="{Binding Address}" Width="80"/>
+                                <DataGridTextColumn Header="{DynamicResource Ets.ColName}" Binding="{Binding Name}" Width="160"/>
+                                <DataGridTextColumn Header="{DynamicResource Ets.ColDpt}" Binding="{Binding DptType}" Width="80"/>
+                                <DataGridTextColumn Header="{DynamicResource Ets.ColDeviceType}" Binding="{Binding DeviceType}" Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Step 3: 导入配置 -->
+            <Grid x:Name="panelStep3" Visibility="Collapsed">
+                <StackPanel MaxWidth="500" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <!-- 选择网关 -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <TextBlock Text="{DynamicResource Ets.SelectGateway}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="13"
+                                   Width="120" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="cmbGateway" Style="{StaticResource InputCombo}" Width="280"/>
+                    </StackPanel>
+
+                    <!-- 位置映射前缀 -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <TextBlock Text="{DynamicResource Ets.LocationPrefix}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="13"
+                                   Width="120" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtLocationPrefix" Style="{StaticResource InputBox}" Width="280"
+                                 Text=""/>
+                    </StackPanel>
+
+                    <!-- 冲突处理策略 -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <TextBlock Text="{DynamicResource Ets.ConflictStrategy}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="13"
+                                   Width="120" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="cmbConflictStrategy" Style="{StaticResource InputCombo}" Width="280"
+                                  SelectedIndex="0">
+                            <ComboBoxItem Content="{DynamicResource Ets.Overwrite}"/>
+                            <ComboBoxItem Content="{DynamicResource Ets.Skip}"/>
+                            <ComboBoxItem Content="{DynamicResource Ets.Merge}"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- 导入统计预览 -->
+                    <Border Style="{StaticResource CardBorder}" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock x:Name="txtImportPreview" Foreground="{DynamicResource Brand.Primary}" FontSize="12" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="txtImportWarning" Foreground="{DynamicResource Brand.Warning}" FontSize="11"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <!-- Step 4: 导入进度 -->
+            <Grid x:Name="panelStep4" Visibility="Collapsed">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="400">
+                    <!-- 进度条 -->
+                    <ProgressBar x:Name="importProgress" Height="24" Minimum="0" Maximum="100" Value="0"
+                                 Background="{DynamicResource Brand.InputBg}" Foreground="{DynamicResource Brand.Success}" Margin="0,0,0,16"/>
+                    <TextBlock x:Name="txtImportStatus" Text="{DynamicResource Ets.Importing}" Foreground="{DynamicResource Brand.TextSecondary}"
+                               FontSize="13" HorizontalAlignment="Center" Margin="0,0,0,24"/>
+
+                    <!-- 结果统计 -->
+                    <Border x:Name="resultPanel" Style="{StaticResource CardBorder}" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Ets.ImportResult}" Foreground="{DynamicResource Brand.Primary}" FontSize="14"
+                                       FontWeight="Bold" Margin="0,0,0,12"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <TextBlock Text="{DynamicResource Ets.SuccessCount}" Foreground="{DynamicResource Brand.Success}" FontSize="13" Width="120"/>
+                                <TextBlock x:Name="txtSuccessCount" Text="0" Foreground="{DynamicResource Brand.Success}" FontSize="13"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <TextBlock Text="{DynamicResource Ets.SkipCount}" Foreground="{DynamicResource Brand.Warning}" FontSize="13" Width="120"/>
+                                <TextBlock x:Name="txtSkipCount" Text="0" Foreground="{DynamicResource Brand.Warning}" FontSize="13"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <TextBlock Text="{DynamicResource Ets.FailCount}" Foreground="{DynamicResource Brand.Danger}" FontSize="13" Width="120"/>
+                                <TextBlock x:Name="txtFailCount" Text="0" Foreground="{DynamicResource Brand.Danger}" FontSize="13"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- ==================== 底部导航按钮 ==================== -->
+        <Border Grid.Row="2" Background="{DynamicResource Brand.InputBg}" BorderBrush="{DynamicResource Brand.Border}" BorderThickness="0,1,0,0" Padding="16,8">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnPrevious" Style="{StaticResource PrimaryButton}"
+                        Content="{DynamicResource Ets.Previous}" Click="BtnPrevious_Click" Margin="0,0,8,0"
+                        IsEnabled="False"/>
+                <Button x:Name="btnNext" Style="{StaticResource SuccessButton}"
+                        Content="{DynamicResource Ets.Next}" Click="BtnNext_Click" Margin="0,0,8,0"/>
+                <Button x:Name="btnCancel" Style="{StaticResource DangerButton}"
+                        Content="{DynamicResource Common.Cancel}" Click="BtnCancel_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

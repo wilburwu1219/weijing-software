@@ -1,0 +1,14 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  WeijingControl.Core -> C:\Users\Administrator\WorkBuddy\2026-05-26-09-23-23\knx-debugger-wpf\artifacts\bin\WeijingControl.Core\debug\WeijingControl.Core.dll
+  WeijingControl.Core.Tests -> C:\Users\Administrator\WorkBuddy\2026-05-26-09-23-23\knx-debugger-wpf\artifacts\bin\WeijingControl.Core.Tests\debug\WeijingControl.Core.Tests.dll
+  WeijingControl.Api -> C:\Users\Administrator\WorkBuddy\2026-05-26-09-23-23\knx-debugger-wpf\artifacts\bin\WeijingControl.Api\debug\WeijingControl.Api.dll
+  WeijingControl.Wpf -> C:\Users\Administrator\WorkBuddy\2026-05-26-09-23-23\knx-debugger-wpf\artifacts\bin\WeijingControl.Wpf\debug\WeijingControl.dll
+  WeijingControl.Api.Tests -> C:\Users\Administrator\WorkBuddy\2026-05-26-09-23-23\knx-debugger-wpf\artifacts\bin\WeijingControl.Api.Tests\debug\WeijingControl.Api.Tests.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:03:54.37
+EXIT=0

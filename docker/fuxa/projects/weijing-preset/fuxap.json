@@ -1,0 +1,14 @@
+{
+  "id": "weijing-preset",
+  "name": "蔚境预置组态",
+  "fullname": "蔚境智控 KNX 预置组态",
+  "views": [
+    { "id": "home", "name": "主视图" }
+  ],
+  "devices": [],
+  "maps": [],
+  "charts": [],
+  "logs": [],
+  "scripts": [],
+  "timers": []
+}

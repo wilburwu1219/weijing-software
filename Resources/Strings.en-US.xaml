@@ -1,0 +1,712 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- ==================== App level ==================== -->
+    <sys:String x:Key="App.Title">Weijing Smart Control</sys:String>
+    <sys:String x:Key="App.TopBarTitle">Weijing Smart Control</sys:String>
+    <sys:String x:Key="App.Subtitle">蔚境智控中控软件</sys:String>
+
+    <!-- ==================== Navigation (main) ==================== -->
+    <sys:String x:Key="Nav.Control">💡 Control</sys:String>
+    <sys:String x:Key="Nav.Points">📍 Device Points</sys:String>
+    <sys:String x:Key="Nav.Tasks">⏰ Task Manager</sys:String>
+    <sys:String x:Key="Nav.History">📊 History</sys:String>
+    <sys:String x:Key="Nav.Logs">📋 Log Manager</sys:String>
+    <sys:String x:Key="Nav.Debug">🔧 Debug Tools</sys:String>
+    <sys:String x:Key="Nav.Dashboard">🏠 Dashboard</sys:String>
+    <sys:String x:Key="Nav.Chart">📈 Reports</sys:String>
+    <sys:String x:Key="Nav.Record">📝 Records</sys:String>
+    <sys:String x:Key="Nav.User">👤 Users</sys:String>
+    <sys:String x:Key="Nav.Data">💾 Data</sys:String>
+    <sys:String x:Key="Nav.Settings">⚙️ Settings</sys:String>
+
+    <!-- ==================== Navigation (debug submenu) ==================== -->
+    <sys:String x:Key="Nav.Connection">🔗 Connection</sys:String>
+    <sys:String x:Key="Nav.Monitor">📡 Bus Monitor</sys:String>
+    <sys:String x:Key="Nav.Commands">🎯 Commands</sys:String>
+    <sys:String x:Key="Nav.QuickSend">⚡ Quick Send</sys:String>
+    <sys:String x:Key="Nav.Scan">🔍 Device Scan</sys:String>
+
+    <!-- ==================== Control page ==================== -->
+    <sys:String x:Key="Ctrl.Title">Control Page</sys:String>
+    <sys:String x:Key="Ctrl.AllAreas">All Areas</sys:String>
+    <sys:String x:Key="Ctrl.NotConnected">Not connected to KNX bus. Please connect first.</sys:String>
+    <sys:String x:Key="Ctrl.AllOn">All On</sys:String>
+    <sys:String x:Key="Ctrl.AllOff">All Off</sys:String>
+    <sys:String x:Key="Ctrl.GoConnect">Go to Connection</sys:String>
+
+    <!-- ==================== Device points ==================== -->
+    <sys:String x:Key="DP.Title">Device Points</sys:String>
+    <sys:String x:Key="DP.AddPoint">Add Point</sys:String>
+    <sys:String x:Key="DP.DeletePoint">Delete Selected</sys:String>
+    <sys:String x:Key="DP.Import">Import JSON</sys:String>
+    <sys:String x:Key="DP.Export">Export JSON</sys:String>
+    <sys:String x:Key="DP.SearchName">Search name...</sys:String>
+    <sys:String x:Key="DP.FilterArea">Filter Area</sys:String>
+    <sys:String x:Key="DP.FilterType">Filter Type</sys:String>
+    <sys:String x:Key="DP.ReadValue">Read Selected</sys:String>
+    <sys:String x:Key="DP.ColEnabled">Enabled</sys:String>
+    <sys:String x:Key="DP.ColName">Name</sys:String>
+    <sys:String x:Key="DP.ColType">Type</sys:String>
+    <sys:String x:Key="DP.ColControlAddr">Control Addr</sys:String>
+    <sys:String x:Key="DP.ColStatusAddr">Status Addr</sys:String>
+    <sys:String x:Key="DP.ColDpt">DPT</sys:String>
+    <sys:String x:Key="DP.ColArea">Area</sys:String>
+    <sys:String x:Key="DP.ColRoom">Room</sys:String>
+    <sys:String x:Key="DP.ColAction">Action</sys:String>
+
+    <!-- ==================== Task manager ==================== -->
+    <sys:String x:Key="Task.Title">Task Manager</sys:String>
+    <sys:String x:Key="Task.Schedules">Schedules</sys:String>
+    <sys:String x:Key="Task.Scenes">Scenes</sys:String>
+    <sys:String x:Key="Task.AddTask">Add Task</sys:String>
+    <sys:String x:Key="Task.DeleteTask">Delete Task</sys:String>
+    <sys:String x:Key="Task.Import">Import JSON</sys:String>
+    <sys:String x:Key="Task.Export">Export JSON</sys:String>
+    <sys:String x:Key="Task.CallScene">Execute Scene</sys:String>
+    <sys:String x:Key="Task.AddScene">Add Scene</sys:String>
+    <sys:String x:Key="Task.DeleteScene">Delete Scene</sys:String>
+    <sys:String x:Key="Task.NextTrigger">Next Trigger</sys:String>
+    <sys:String x:Key="Task.ColEnabled">Enabled</sys:String>
+    <sys:String x:Key="Task.ColName">Task Name</sys:String>
+    <sys:String x:Key="Task.ColTrigger">Trigger Type</sys:String>
+    <sys:String x:Key="Task.ColTime">Trigger Time</sys:String>
+    <sys:String x:Key="Task.ColNextTime">Next Trigger</sys:String>
+    <sys:String x:Key="Task.ColActions">Actions</sys:String>
+    <sys:String x:Key="Task.ColAction">Action</sys:String>
+    <sys:String x:Key="Task.ExecuteNow">Execute Now</sys:String>
+    <sys:String x:Key="Task.Daily">Daily</sys:String>
+    <sys:String x:Key="Task.Weekly">Weekly</sys:String>
+    <sys:String x:Key="Task.Once">Once</sys:String>
+    <sys:String x:Key="Task.ActionPoint">Device Point</sys:String>
+    <sys:String x:Key="Task.ActionValue">Target Value</sys:String>
+    <sys:String x:Key="Task.AddAction">Add Action</sys:String>
+    <sys:String x:Key="Task.DeleteAction">Delete Action</sys:String>
+
+    <!-- ==================== History ==================== -->
+    <sys:String x:Key="Hist.Title">History</sys:String>
+    <sys:String x:Key="Hist.Query">Query</sys:String>
+    <sys:String x:Key="Hist.StartDate">Start Date</sys:String>
+    <sys:String x:Key="Hist.EndDate">End Date</sys:String>
+    <sys:String x:Key="Hist.FilterPoint">Filter Device</sys:String>
+    <sys:String x:Key="Hist.FilterArea">Filter Area</sys:String>
+    <sys:String x:Key="Hist.Export">Export CSV</sys:String>
+    <sys:String x:Key="Hist.NoData">No Data</sys:String>
+    <sys:String x:Key="Hist.ColTime">Timestamp</sys:String>
+    <sys:String x:Key="Hist.ColName">Device Name</sys:String>
+    <sys:String x:Key="Hist.ColAddr">Group Addr</sys:String>
+    <sys:String x:Key="Hist.ColValue">Value</sys:String>
+    <sys:String x:Key="Hist.ColDpt">DPT</sys:String>
+
+    <!-- ==================== Log management ==================== -->
+    <sys:String x:Key="LogMgmt.Title">Log Manager</sys:String>
+    <sys:String x:Key="LogMgmt.AllTypes">All Types</sys:String>
+    <sys:String x:Key="LogMgmt.AllLevels">All Levels</sys:String>
+    <sys:String x:Key="LogMgmt.SearchKeyword">Search keyword...</sys:String>
+    <sys:String x:Key="LogMgmt.Pause">Pause Scroll</sys:String>
+    <sys:String x:Key="LogMgmt.Resume">Resume Scroll</sys:String>
+    <sys:String x:Key="LogMgmt.Clear">Clear</sys:String>
+    <sys:String x:Key="LogMgmt.Export">Export</sys:String>
+    <sys:String x:Key="LogMgmt.ColTime">Time</sys:String>
+    <sys:String x:Key="LogMgmt.ColCategory">Category</sys:String>
+    <sys:String x:Key="LogMgmt.ColLevel">Level</sys:String>
+    <sys:String x:Key="LogMgmt.ColMessage">Message</sys:String>
+
+    <!-- ==================== Dashboard ==================== -->
+    <sys:String x:Key="Dash.Title">Dashboard</sys:String>
+    <sys:String x:Key="Dash.DeviceInfo">Device Info</sys:String>
+    <sys:String x:Key="Dash.DeviceCode">Device Code</sys:String>
+    <sys:String x:Key="Dash.DeviceModel">Model</sys:String>
+    <sys:String x:Key="Dash.DeviceVersion">Firmware Version</sys:String>
+    <sys:String x:Key="Dash.DeviceStatus">Device Status</sys:String>
+    <sys:String x:Key="Dash.NetworkInfo">Network Info</sys:String>
+    <sys:String x:Key="Dash.WanIp">WAN IP</sys:String>
+    <sys:String x:Key="Dash.LanIp">LAN IP</sys:String>
+    <sys:String x:Key="Dash.OnlineStatus">Online Status</sys:String>
+    <sys:String x:Key="Dash.Online">Online</sys:String>
+    <sys:String x:Key="Dash.Offline">Offline</sys:String>
+    <sys:String x:Key="Dash.KnxStatus">KNX Bus</sys:String>
+    <sys:String x:Key="Dash.Uptime">Uptime</sys:String>
+    <sys:String x:Key="Dash.Refresh">Refresh</sys:String>
+
+    <!-- ==================== Chart / Reports ==================== -->
+    <sys:String x:Key="Chart.Title">Reports</sys:String>
+    <sys:String x:Key="Chart.StartDate">Start Date</sys:String>
+    <sys:String x:Key="Chart.EndDate">End Date</sys:String>
+    <sys:String x:Key="Chart.SelectArea">Select Area</sys:String>
+    <sys:String x:Key="Chart.SelectObject">Select Object</sys:String>
+    <sys:String x:Key="Chart.SelectFunction">Function Type</sys:String>
+    <sys:String x:Key="Chart.Query">Query</sys:String>
+    <sys:String x:Key="Chart.Export">Export</sys:String>
+    <sys:String x:Key="Chart.NoData">No Data</sys:String>
+    <sys:String x:Key="Chart.ColTime">Time</sys:String>
+    <sys:String x:Key="Chart.ColArea">Area</sys:String>
+    <sys:String x:Key="Chart.ColObject">Object</sys:String>
+    <sys:String x:Key="Chart.ColFunction">Function</sys:String>
+    <sys:String x:Key="Chart.ColValue">Value</sys:String>
+
+    <!-- ==================== Records ==================== -->
+    <sys:String x:Key="Record.Title">Records</sys:String>
+    <sys:String x:Key="Record.OperationLog">Operation Log</sys:String>
+    <sys:String x:Key="Record.OfflineLog">Offline Log</sys:String>
+    <sys:String x:Key="Record.ColTime">Time</sys:String>
+    <sys:String x:Key="Record.ColIp">IP Address</sys:String>
+    <sys:String x:Key="Record.ColUser">User</sys:String>
+    <sys:String x:Key="Record.ColType">Type</sys:String>
+    <sys:String x:Key="Record.ColEvent">Event</sys:String>
+    <sys:String x:Key="Record.ColStatus">Status</sys:String>
+    <sys:String x:Key="Record.Export">Export</sys:String>
+    <sys:String x:Key="Record.NoData">No Records</sys:String>
+
+    <!-- ==================== User Management ==================== -->
+    <sys:String x:Key="User.Title">User Management</sys:String>
+    <sys:String x:Key="User.AddUser">Add User</sys:String>
+    <sys:String x:Key="User.EditUser">Edit User</sys:String>
+    <sys:String x:Key="User.DeleteUser">Delete User</sys:String>
+    <sys:String x:Key="User.ColType">Type</sys:String>
+    <sys:String x:Key="User.ColUsername">Username</sys:String>
+    <sys:String x:Key="User.ColPassword">Password</sys:String>
+    <sys:String x:Key="User.ColArea">Area Restriction</sys:String>
+    <sys:String x:Key="User.ColPhone">Phone</sys:String>
+    <sys:String x:Key="User.ColAction">Action</sys:String>
+    <sys:String x:Key="User.TypeAdmin">Admin</sys:String>
+    <sys:String x:Key="User.TypeNormal">Normal</sys:String>
+    <sys:String x:Key="User.AllAreas">All Areas</sys:String>
+    <sys:String x:Key="User.Edit">Edit</sys:String>
+    <sys:String x:Key="User.Delete">Delete</sys:String>
+    <sys:String x:Key="User.ConfirmDelete">Confirm delete this user?</sys:String>
+
+    <!-- ==================== Data Management ==================== -->
+    <sys:String x:Key="Data.Title">Data Management</sys:String>
+    <sys:String x:Key="Data.Backup">Data Backup</sys:String>
+    <sys:String x:Key="Data.BackupDesc">Backup current system config and data</sys:String>
+    <sys:String x:Key="Data.BackupBtn">Backup Now</sys:String>
+    <sys:String x:Key="Data.Recovery">Data Recovery</sys:String>
+    <sys:String x:Key="Data.RecoveryDesc">Restore system data from backup</sys:String>
+    <sys:String x:Key="Data.RecoveryBtn">Recover Now</sys:String>
+    <sys:String x:Key="Data.Upgrade">Firmware Upgrade</sys:String>
+    <sys:String x:Key="Data.UpgradeDesc">Upgrade device firmware to new version</sys:String>
+    <sys:String x:Key="Data.UpgradeBtn">Select File</sys:String>
+    <sys:String x:Key="Data.C2L">C2L Sync</sys:String>
+    <sys:String x:Key="Data.C2LDesc">Sync cloud config to local</sys:String>
+    <sys:String x:Key="Data.C2LBtn">Start Sync</sys:String>
+    <sys:String x:Key="Data.L2C">L2C Sync</sys:String>
+    <sys:String x:Key="Data.L2CDesc">Sync local config to cloud</sys:String>
+    <sys:String x:Key="Data.L2CBtn">Start Sync</sys:String>
+    <sys:String x:Key="Data.DeviceConfig">Device Point Config</sys:String>
+    <sys:String x:Key="Data.DeviceConfigDesc">Manage KNX device points and group addresses</sys:String>
+    <sys:String x:Key="Data.DeviceConfigBtn">Open Config</sys:String>
+    <sys:String x:Key="Data.BackupSuccess">Backup successful</sys:String>
+    <sys:String x:Key="Data.RecoverySuccess">Recovery successful</sys:String>
+    <sys:String x:Key="Data.SyncSuccess">Sync successful</sys:String>
+    <sys:String x:Key="Data.BackupFailed">Backup failed: {0}</sys:String>
+    <sys:String x:Key="Data.RecoveryFailed">Recovery failed: {0}</sys:String>
+
+    <!-- ==================== Control page (enhanced) ==================== -->
+    <sys:String x:Key="Ctrl.AreaControl">Master</sys:String>
+    <sys:String x:Key="Ctrl.SelectRoom">Select area/room</sys:String>
+    <sys:String x:Key="Ctrl.Rooms">Rooms</sys:String>
+    <sys:String x:Key="Ctrl.Devices">Devices</sys:String>
+
+    <!-- ==================== Task manager (enhanced) ==================== -->
+    <sys:String x:Key="Task.ColCreator">Creator</sys:String>
+    <sys:String x:Key="Task.ColRepeat">Repeat Rule</sys:String>
+    <sys:String x:Key="Task.StartAction">Start Action</sys:String>
+    <sys:String x:Key="Task.EndAction">End Action</sys:String>
+    <sys:String x:Key="Task.EnableAll">Enable All</sys:String>
+    <sys:String x:Key="Task.DisableAll">Disable All</sys:String>
+
+    <!-- ==================== Device types ==================== -->
+    <sys:String x:Key="DevType.Light">Light</sys:String>
+    <sys:String x:Key="DevType.Dimmer">Dimmer</sys:String>
+    <sys:String x:Key="DevType.ColorTemp">Color Temp</sys:String>
+    <sys:String x:Key="DevType.Rgb">RGB</sys:String>
+    <sys:String x:Key="DevType.Hvac">HVAC</sys:String>
+    <sys:String x:Key="DevType.FloorHeating">Floor Heating</sys:String>
+    <sys:String x:Key="DevType.FreshAir">Fresh Air</sys:String>
+    <sys:String x:Key="DevType.Music">Music</sys:String>
+    <sys:String x:Key="DevType.Sensor">Sensor</sys:String>
+    <sys:String x:Key="DevType.Curtain">Curtain</sys:String>
+    <sys:String x:Key="DevType.FanCoil">Fan Coil</sys:String>
+    <sys:String x:Key="DevType.Presence">Presence</sys:String>
+    <sys:String x:Key="DevType.AirQuality">Air Quality</sys:String>
+
+    <!-- ==================== Common ==================== -->
+    <sys:String x:Key="Common.Confirm">Confirm</sys:String>
+    <sys:String x:Key="Common.Cancel">Cancel</sys:String>
+    <sys:String x:Key="Common.Save">Save</sys:String>
+    <sys:String x:Key="Common.Delete">Delete</sys:String>
+    <sys:String x:Key="Common.Edit">Edit</sys:String>
+    <sys:String x:Key="Common.StatusConnected">Connected</sys:String>
+    <sys:String x:Key="Common.StatusDisconnected">Disconnected</sys:String>
+    <sys:String x:Key="Common.SendCount">Sent</sys:String>
+    <sys:String x:Key="Common.RecvCount">Recv</sys:String>
+
+    <!-- ==================== Connection management ==================== -->
+    <sys:String x:Key="Conn.Title">Connection Management</sys:String>
+    <sys:String x:Key="Conn.IpTunnel.Title">IP Tunneling (KNXnet/IP Tunneling)</sys:String>
+    <sys:String x:Key="Conn.IpRoute.Title">IP Routing (KNXnet/IP Routing — Multicast)</sys:String>
+    <sys:String x:Key="Conn.IpRoute.LocalIp">Local IP:</sys:String>
+    <sys:String x:Key="Conn.IpRoute.AutoSelect">(leave empty for auto)</sys:String>
+    <sys:String x:Key="Conn.Usb.Title">USB (KNX USB HID)</sys:String>
+
+    <!-- ==================== Common labels ==================== -->
+    <sys:String x:Key="Label.IpAddress">IP Address:</sys:String>
+    <sys:String x:Key="Label.Port">Port:</sys:String>
+    <sys:String x:Key="Label.Device">Device:</sys:String>
+    <sys:String x:Key="Label.Status">Status:</sys:String>
+    <sys:String x:Key="Label.GroupAddress">Group Addr:</sys:String>
+    <sys:String x:Key="Label.DptType">Data Type:</sys:String>
+    <sys:String x:Key="Label.Value">Value:</sys:String>
+
+    <!-- ==================== Common buttons ==================== -->
+    <sys:String x:Key="Btn.Connect">Connect</sys:String>
+    <sys:String x:Key="Btn.Disconnect">Disconnect</sys:String>
+    <sys:String x:Key="Btn.RefreshList">Refresh</sys:String>
+    <sys:String x:Key="Btn.PauseScroll">Pause Scroll</sys:String>
+    <sys:String x:Key="Btn.ResumeScroll">Resume Scroll</sys:String>
+    <sys:String x:Key="Btn.Clear">Clear</sys:String>
+    <sys:String x:Key="Btn.ExportCsv">Export CSV</sys:String>
+    <sys:String x:Key="Btn.AddCommand">Add</sys:String>
+    <sys:String x:Key="Btn.DeleteCommand">Delete</sys:String>
+    <sys:String x:Key="Btn.EnableAll">Enable All</sys:String>
+    <sys:String x:Key="Btn.DisableAll">Disable All</sys:String>
+    <sys:String x:Key="Btn.ExportJson">Export JSON</sys:String>
+    <sys:String x:Key="Btn.ImportJson">Import JSON</sys:String>
+    <sys:String x:Key="Btn.StartExec">▶ Start</sys:String>
+    <sys:String x:Key="Btn.StopExec">■ Stop</sys:String>
+    <sys:String x:Key="Btn.Send">Send</sys:String>
+    <sys:String x:Key="Btn.ScanIp">Scan IP Devices</sys:String>
+    <sys:String x:Key="Btn.ScanUsb">Refresh USB</sys:String>
+
+    <!-- ==================== Status text ==================== -->
+    <sys:String x:Key="Status.Connected">Connected</sys:String>
+    <sys:String x:Key="Status.Disconnected">Disconnected</sys:String>
+    <sys:String x:Key="Status.Broken">Connection Error</sys:String>
+    <sys:String x:Key="Status.Running">Running</sys:String>
+    <sys:String x:Key="Status.Stopped">Stopped</sys:String>
+
+    <!-- ==================== Top status bar ==================== -->
+    <sys:String x:Key="Top.Send">Sent:</sys:String>
+    <sys:String x:Key="Top.Receive">Recv:</sys:String>
+    <sys:String x:Key="Top.Countdown">Countdown: {0}</sys:String>
+
+    <!-- ==================== Bus monitor ==================== -->
+    <sys:String x:Key="Monitor.Title">Bus Monitor</sys:String>
+
+    <!-- ==================== DataGrid column headers ==================== -->
+    <sys:String x:Key="Col.Timestamp">Timestamp</sys:String>
+    <sys:String x:Key="Col.Source">Source</sys:String>
+    <sys:String x:Key="Col.Destination">Destination</sys:String>
+    <sys:String x:Key="Col.EventType">Event Type</sys:String>
+    <sys:String x:Key="Col.Value">Value</sys:String>
+    <sys:String x:Key="Col.Dpt">DPT</sys:String>
+    <sys:String x:Key="Col.DptType">Data Type</sys:String>
+    <sys:String x:Key="Col.RawHex">Raw HEX</sys:String>
+    <sys:String x:Key="Col.Priority">Priority</sys:String>
+    <sys:String x:Key="Col.HopCount">Hop Count</sys:String>
+    <sys:String x:Key="Col.Enabled">Enabled</sys:String>
+    <sys:String x:Key="Col.Index">Index</sys:String>
+    <sys:String x:Key="Col.GroupAddress">Group Addr</sys:String>
+    <sys:String x:Key="Col.MessageType">Msg Type</sys:String>
+    <sys:String x:Key="Col.Interval">Interval(ms)</sys:String>
+    <sys:String x:Key="Col.Time">Time</sys:String>
+    <sys:String x:Key="Col.Type">Type</sys:String>
+    <sys:String x:Key="Col.Message">Msg</sys:String>
+    <sys:String x:Key="Col.Result">Result</sys:String>
+    <sys:String x:Key="Col.Name">Name</sys:String>
+    <sys:String x:Key="Col.Address">Address</sys:String>
+    <sys:String x:Key="Col.MacOrSerial">MAC/SN</sys:String>
+    <sys:String x:Key="Col.Medium">Medium</sys:String>
+    <sys:String x:Key="Col.Details">Details</sys:String>
+
+    <!-- ==================== Commands panel ==================== -->
+    <sys:String x:Key="Cmd.Title">Group Address Commands (max 50)</sys:String>
+    <sys:String x:Key="Cmd.ExecMode">Mode:</sys:String>
+    <sys:String x:Key="Cmd.ScheduledTime">Scheduled Time:</sys:String>
+    <sys:String x:Key="Cmd.GlobalInterval">Global Interval (ms):</sys:String>
+    <sys:String x:Key="Cmd.Sent">Sent:</sys:String>
+
+    <!-- ==================== Execution mode ==================== -->
+    <sys:String x:Key="Mode.Forward">Forward</sys:String>
+    <sys:String x:Key="Mode.Reverse">Reverse</sys:String>
+    <sys:String x:Key="Mode.Random">Random</sys:String>
+    <sys:String x:Key="Mode.Timed">Timed</sys:String>
+
+    <!-- ==================== Quick send ==================== -->
+    <sys:String x:Key="Quick.Title">Quick Send</sys:String>
+    <sys:String x:Key="Quick.History">Send History (last 20, double-click to resend)</sys:String>
+
+    <!-- ==================== Device scan ==================== -->
+    <sys:String x:Key="Scan.Title">Device Scan</sys:String>
+
+    <!-- ==================== Filter ==================== -->
+    <sys:String x:Key="Filter.SourceHint">Filter by source</sys:String>
+
+    <!-- ==================== Log area ==================== -->
+    <sys:String x:Key="Log.SystemLog">System Log</sys:String>
+
+    <!-- ==================== Log categories ==================== -->
+    <sys:String x:Key="LogCat.System">[System]</sys:String>
+    <sys:String x:Key="LogCat.Warning">[Warning]</sys:String>
+    <sys:String x:Key="LogCat.Error">[Error]</sys:String>
+    <sys:String x:Key="LogCat.Knx">[KNX]</sys:String>
+
+    <!-- ==================== Log messages (system) ==================== -->
+    <sys:String x:Key="Log.System.Started">Weijing Smart Control started</sys:String>
+    <sys:String x:Key="Log.System.SelectConnection">Please select a connection method on the Connection page</sys:String>
+    <sys:String x:Key="Log.System.LangChanged">Language switched</sys:String>
+    <sys:String x:Key="Log.System.Imported">Imported {0} command(s)</sys:String>
+    <sys:String x:Key="Log.System.ExportLog">Log exported to {0}</sys:String>
+    <sys:String x:Key="Log.System.ExportCommands">Commands exported to {0}</sys:String>
+    <sys:String x:Key="Log.System.Scanning">Scanning for KNX/IP devices on the network...</sys:String>
+    <sys:String x:Key="Log.System.ScanComplete">Scan complete, found {0} IP device(s)</sys:String>
+    <sys:String x:Key="Log.System.UsbFound">Found {0} USB device(s)</sys:String>
+    <sys:String x:Key="Log.System.ConnectByString">Attempting to connect via connection string: {0}</sys:String>
+    <sys:String x:Key="Log.System.StatusUpdated">Status update: {0} = {1}</sys:String>
+    <sys:String x:Key="Log.System.ScheduleTriggered">Schedule triggered: {0}</sys:String>
+    <sys:String x:Key="Log.System.SceneCalled">Scene called: {0}</sys:String>
+    <sys:String x:Key="Log.System.TaskExecuted">Task executed: {0}</sys:String>
+
+    <!-- ==================== Log messages (warning) ==================== -->
+    <sys:String x:Key="Log.Warn.SelectUsb">Please select a USB device first</sys:String>
+    <sys:String x:Key="Log.Warn.MaxCommands">Maximum command limit of 50 reached</sys:String>
+    <sys:String x:Key="Log.Warn.ConnectFirst">Please connect to the KNX bus first</sys:String>
+    <sys:String x:Key="Log.Warn.NoEnabledCommands">No enabled commands</sys:String>
+    <sys:String x:Key="Log.Warn.TimeFormatError">Invalid time format, please use HH:MM:SS</sys:String>
+    <sys:String x:Key="Log.Warn.ConnectFirstShort">Please connect first</sys:String>
+    <sys:String x:Key="Log.Warn.NoSelection">Please select a command to delete</sys:String>
+
+    <!-- ==================== Log messages (error) ==================== -->
+    <sys:String x:Key="Log.Error.ImportFailed">Import failed: {0}</sys:String>
+    <sys:String x:Key="Log.Error.QuickSendException">Quick send error: {0}</sys:String>
+
+    <!-- ==================== KNX log messages ==================== -->
+    <sys:String x:Key="Log.Knx.ConnectingTunnel">[KNX] Connecting via IP tunneling {0}:{1} ...</sys:String>
+    <sys:String x:Key="Log.Knx.TunnelConnected">[KNX] IP tunneling connected! State: {0}</sys:String>
+    <sys:String x:Key="Log.Knx.TunnelFailed">[KNX] IP tunneling connection failed: {0}</sys:String>
+    <sys:String x:Key="Log.Knx.ConnectingRoute">[KNX] Connecting via IP routing (multicast 224.0.23.12:3671)...</sys:String>
+    <sys:String x:Key="Log.Knx.RouteConnected">[KNX] IP routing connected! State: {0}</sys:String>
+    <sys:String x:Key="Log.Knx.RouteFailed">[KNX] IP routing connection failed: {0}</sys:String>
+    <sys:String x:Key="Log.Knx.ConnectingUsb">[KNX] Connecting via USB: {0} ...</sys:String>
+    <sys:String x:Key="Log.Knx.UsbConnected">[KNX] USB connected! State: {0}</sys:String>
+    <sys:String x:Key="Log.Knx.UsbFailed">[KNX] USB connection failed: {0}</sys:String>
+    <sys:String x:Key="Log.Knx.Disconnecting">[KNX] Disconnecting...</sys:String>
+    <sys:String x:Key="Log.Knx.DisconnectError">[KNX] Disconnect error: {0}</sys:String>
+    <sys:String x:Key="Log.Knx.Write">[KNX] Write {0} &lt;- {1} ({2})</sys:String>
+    <sys:String x:Key="Log.Knx.WriteFailed">[KNX] Write failed {0}: {1}</sys:String>
+    <sys:String x:Key="Log.Knx.Read">[KNX] Read {0} -&gt; {1}</sys:String>
+    <sys:String x:Key="Log.Knx.ReadFailed">[KNX] Read failed {0}: {1}</sys:String>
+    <sys:String x:Key="Log.Knx.Request">[KNX] Request {0}</sys:String>
+    <sys:String x:Key="Log.Knx.RequestFailed">[KNX] Request failed {0}: {1}</sys:String>
+    <sys:String x:Key="Log.Knx.Respond">[KNX] Respond {0} &lt;- {1} ({2})</sys:String>
+    <sys:String x:Key="Log.Knx.RespondFailed">[KNX] Respond failed {0}: {1}</sys:String>
+    <sys:String x:Key="Log.Knx.SearchingIp">[KNX] Searching for KNX/IP devices on the network...</sys:String>
+    <sys:String x:Key="Log.Knx.IpFound">[KNX] Found {0} KNX/IP device(s)</sys:String>
+    <sys:String x:Key="Log.Knx.SearchFailed">[KNX] Device search failed: {0}</sys:String>
+    <sys:String x:Key="Log.Knx.EnumeratingUsb">[KNX] Enumerating USB KNX devices...</sys:String>
+    <sys:String x:Key="Log.Knx.UsbEnumerated">[KNX] Found {0} USB KNX device(s)</sys:String>
+    <sys:String x:Key="Log.Knx.UsbEnumFailed">[KNX] USB enumeration failed: {0}</sys:String>
+
+    <!-- ==================== Engine status ==================== -->
+    <sys:String x:Key="Engine.Executing">Executing...</sys:String>
+    <sys:String x:Key="Engine.WaitingNextRound">Waiting for next round...</sys:String>
+
+    <!-- ==================== Result text ==================== -->
+    <sys:String x:Key="Result.Success">✓ Success</sys:String>
+    <sys:String x:Key="Result.Fail">✗ Failed</sys:String>
+
+    <!-- ==================== MessageBox / prompts ==================== -->
+    <sys:String x:Key="Msg.InitFailedTitle">Error</sys:String>
+    <sys:String x:Key="Msg.InitFailed">Initialization failed: {0}&#x0a;&#x0a;{1}</sys:String>
+    <sys:String x:Key="Msg.ExceptionTitle">Exception</sys:String>
+    <sys:String x:Key="Msg.Exception">Application error: {0}&#x0a;&#x0a;See: {1}</sys:String>
+    <sys:String x:Key="Msg.FatalTitle">Fatal Error</sys:String>
+    <sys:String x:Key="Msg.Fatal">Fatal error: {0}&#x0a;&#x0a;See: {1}</sys:String>
+    <sys:String x:Key="Msg.ConfirmLogout">Are you sure you want to log out?</sys:String>
+
+    <!-- ==================== File filters ==================== -->
+    <sys:String x:Key="Filter.Csv">CSV Files|*.csv</sys:String>
+    <sys:String x:Key="Filter.Json">JSON Files|*.json</sys:String>
+
+    <!-- ==================== CSV header ==================== -->
+    <sys:String x:Key="Csv.Header">Timestamp,Source,Destination,Event Type,Value,DPT,Priority,Hop Count,Raw HEX</sys:String>
+
+    <!-- ==================== Device names ==================== -->
+    <sys:String x:Key="Device.Unknown">Unknown Device</sys:String>
+    <sys:String x:Key="Device.UnknownUsb">Unknown USB Device</sys:String>
+
+    <!-- ==================== Quick send message types ==================== -->
+    <sys:String x:Key="Quick.Type.Write">Write</sys:String>
+    <sys:String x:Key="Quick.Type.Read">Read</sys:String>
+    <sys:String x:Key="Quick.Type.Response">Response</sys:String>
+
+    <!-- ==================== Filter types ==================== -->
+    <sys:String x:Key="Filter.All">All</sys:String>
+    <sys:String x:Key="Filter.ValueWrite">Write</sys:String>
+    <sys:String x:Key="Filter.ValueRead">Read</sys:String>
+    <sys:String x:Key="Filter.ValueResponse">Response</sys:String>
+
+    <!-- ==================== Login ==================== -->
+    <sys:String x:Key="Login.Title">Login</sys:String>
+    <sys:String x:Key="Login.Welcome">Welcome</sys:String>
+    <sys:String x:Key="Login.Username">Username</sys:String>
+    <sys:String x:Key="Login.Password">Password</sys:String>
+    <sys:String x:Key="Login.RememberMe">Remember me</sys:String>
+    <sys:String x:Key="Login.ForgotPassword">Forgot password?</sys:String>
+    <sys:String x:Key="Login.Login">Sign In</sys:String>
+    <sys:String x:Key="Login.Logout">Log out</sys:String>
+    <sys:String x:Key="Login.Version">Version {0}</sys:String>
+    <sys:String x:Key="Login.LicenseLocal">Local Permanent</sys:String>
+    <sys:String x:Key="Login.ErrorEmpty">Please enter username and password</sys:String>
+    <sys:String x:Key="Login.ErrorBadCredentials">Invalid username or password</sys:String>
+    <sys:String x:Key="Login.ErrorLocked">3 failed attempts, please retry in {0}s</sys:String>
+    <sys:String x:Key="Login.LockCountdown">Retry in {0}s</sys:String>
+
+    <!-- ==================== Authorization ==================== -->
+    <sys:String x:Key="Auth.LicenseInfo">License Info</sys:String>
+    <sys:String x:Key="Auth.LicenseId">License ID</sys:String>
+    <sys:String x:Key="Auth.LicensedTo">Licensed To</sys:String>
+    <sys:String x:Key="Auth.Mode">Mode</sys:String>
+    <sys:String x:Key="Auth.IssuedAt">Issued At</sys:String>
+    <sys:String x:Key="Auth.ExpiresAt">Expires At</sys:String>
+    <sys:String x:Key="Auth.Features">Features</sys:String>
+    <sys:String x:Key="Auth.Message">Message</sys:String>
+    <sys:String x:Key="Auth.ModeLocal">Local Permanent</sys:String>
+    <sys:String x:Key="Auth.ModeRemote">Remote</sys:String>
+    <sys:String x:Key="Auth.ModeTrial">Trial</sys:String>
+    <sys:String x:Key="Auth.Permanent">Permanent</sys:String>
+    <sys:String x:Key="Auth.AllFeatures">All features</sys:String>
+
+    <!-- ==================== Settings ==================== -->
+    <sys:String x:Key="Settings.Title">Settings</sys:String>
+    <sys:String x:Key="Settings.GroupSpace">Space</sys:String>
+    <sys:String x:Key="Settings.GroupSystem">System</sys:String>
+    <sys:String x:Key="Settings.MenuArea">🏢 Areas</sys:String>
+    <sys:String x:Key="Settings.MenuFloor">🏬 Floors</sys:String>
+    <sys:String x:Key="Settings.MenuRoom">🚪 Rooms</sys:String>
+    <sys:String x:Key="Settings.MenuDevice">🔌 Devices</sys:String>
+    <sys:String x:Key="Settings.MenuTask">⏰ Schedules</sys:String>
+    <sys:String x:Key="Settings.MenuUser">👥 Users</sys:String>
+    <sys:String x:Key="Settings.MenuTheme">🎨 Theme</sys:String>
+    <sys:String x:Key="Settings.MenuBranding">🏷 Branding &amp; Logo</sys:String>
+    <sys:String x:Key="Settings.MenuLicense">🔐 License</sys:String>
+
+    <!-- ==================== Space ==================== -->
+    <sys:String x:Key="Space.AreaTitle">Area Management</sys:String>
+    <sys:String x:Key="Space.FloorTitle">Floor Management</sys:String>
+    <sys:String x:Key="Space.RoomTitle">Room Management</sys:String>
+    <sys:String x:Key="Space.Add">Add</sys:String>
+    <sys:String x:Key="Space.Edit">Edit</sys:String>
+    <sys:String x:Key="Space.Delete">Delete</sys:String>
+    <sys:String x:Key="Space.Save">Save</sys:String>
+    <sys:String x:Key="Space.Cancel">Cancel</sys:String>
+    <sys:String x:Key="Space.ColName">Name</sys:String>
+    <sys:String x:Key="Space.ColCode">Code</sys:String>
+    <sys:String x:Key="Space.ColDesc">Description</sys:String>
+    <sys:String x:Key="Space.ColOrder">Order</sys:String>
+    <sys:String x:Key="Space.ColArea">Area</sys:String>
+    <sys:String x:Key="Space.ColFloor">Floor</sys:String>
+    <sys:String x:Key="Space.ColLevel">Level</sys:String>
+    <sys:String x:Key="Space.ColAreaM2">Area (m²)</sys:String>
+    <sys:String x:Key="Space.FilterArea">Filter Area</sys:String>
+    <sys:String x:Key="Space.FilterFloor">Filter Floor</sys:String>
+    <sys:String x:Key="Space.AllAreas">All Areas</sys:String>
+    <sys:String x:Key="Space.AllFloors">All Floors</sys:String>
+    <sys:String x:Key="Space.FloorNone">(attached to Area)</sys:String>
+    <sys:String x:Key="Space.SelectRowFirst">Please select a row first</sys:String>
+    <sys:String x:Key="Space.ConfirmDeleteArea">Deleting this area will also delete all its floors and rooms. Continue?</sys:String>
+    <sys:String x:Key="Space.ConfirmDeleteFloor">Deleting this floor will move its rooms to the area directly. Continue?</sys:String>
+    <sys:String x:Key="Space.ConfirmDeleteRoom">Delete this room?</sys:String>
+    <sys:String x:Key="Space.MustSelectArea">Please select an area</sys:String>
+
+    <!-- ==================== Theme ==================== -->
+    <sys:String x:Key="Theme.Title">Theme</sys:String>
+    <sys:String x:Key="Theme.Mode">Theme Mode</sys:String>
+    <sys:String x:Key="Theme.Light">Light</sys:String>
+    <sys:String x:Key="Theme.Dark">Dark</sys:String>
+    <sys:String x:Key="Theme.Preset">Preset</sys:String>
+    <sys:String x:Key="Theme.PresetVerdant">Verdant</sys:String>
+    <sys:String x:Key="Theme.PresetOcean">Ocean</sys:String>
+    <sys:String x:Key="Theme.PresetForest">Forest</sys:String>
+    <sys:String x:Key="Theme.PresetSunset">Sunset</sys:String>
+    <sys:String x:Key="Theme.PresetMono">Mono</sys:String>
+    <sys:String x:Key="Theme.Preview">Preview</sys:String>
+    <sys:String x:Key="Theme.Apply">Apply</sys:String>
+
+    <!-- ==================== Branding ==================== -->
+    <sys:String x:Key="Brand.Title">Branding &amp; Logo</sys:String>
+    <sys:String x:Key="Brand.Name">Brand Name</sys:String>
+    <sys:String x:Key="Brand.Logo">Brand Logo</sys:String>
+    <sys:String x:Key="Brand.UploadLogo">Upload Logo...</sys:String>
+    <sys:String x:Key="Brand.ClearLogo">Clear Logo</sys:String>
+    <sys:String x:Key="Brand.SaveBranding">Save Branding</sys:String>
+    <sys:String x:Key="Brand.LogoHint">PNG / JPG, square, minimum 128×128 recommended</sys:String>
+    <sys:String x:Key="Brand.Copyright">Footer Copyright</sys:String>
+    <sys:String x:Key="Brand.SavedTip">Branding saved</sys:String>
+
+    <!-- ==================== Top bar ==================== -->
+    <sys:String x:Key="Top.User">User:</sys:String>
+    <sys:String x:Key="Top.Logout">Log out</sys:String>
+
+    <!-- ==================== Gateway management ==================== -->
+    <sys:String x:Key="Nav.Gateway">🌐 Gateways</sys:String>
+    <sys:String x:Key="Nav.Ets">📥 ETS Import</sys:String>
+    <sys:String x:Key="Nav.Energy">⚡ Energy</sys:String>
+    <sys:String x:Key="Nav.Fuxa">📊 FUXA</sys:String>
+
+    <sys:String x:Key="Gateway.Title">Gateway Management</sys:String>
+    <sys:String x:Key="Gateway.AddGateway">Add Gateway</sys:String>
+    <sys:String x:Key="Gateway.EditGateway">Edit Gateway</sys:String>
+    <sys:String x:Key="Gateway.DeleteGateway">Delete Gateway</sys:String>
+    <sys:String x:Key="Gateway.ConnectAll">Connect All</sys:String>
+    <sys:String x:Key="Gateway.DisconnectAll">Disconnect All</sys:String>
+    <sys:String x:Key="Gateway.GatewayName">Gateway Name</sys:String>
+    <sys:String x:Key="Gateway.GatewayType">Gateway Type</sys:String>
+    <sys:String x:Key="Gateway.ConnectionString">Connection String</sys:String>
+    <sys:String x:Key="Gateway.StatusOnline">Online</sys:String>
+    <sys:String x:Key="Gateway.StatusOffline">Offline</sys:String>
+    <sys:String x:Key="Gateway.StatusError">Error</sys:String>
+    <sys:String x:Key="Gateway.StatusConnecting">Connecting</sys:String>
+    <sys:String x:Key="Gateway.TotalGateways">Total Gateways</sys:String>
+    <sys:String x:Key="Gateway.OnlineCount">Online</sys:String>
+    <sys:String x:Key="Gateway.OfflineCount">Offline</sys:String>
+    <sys:String x:Key="Gateway.ConfirmDelete">Delete this gateway? Related devices will be affected.</sys:String>
+    <sys:String x:Key="Gateway.NameRequired">Gateway name is required</sys:String>
+    <sys:String x:Key="Gateway.ConnectionStringRequired">Connection string is required</sys:String>
+    <sys:String x:Key="Gateway.SaveSuccess">Gateway saved successfully</sys:String>
+    <sys:String x:Key="Gateway.SaveFailed">Gateway save failed: {0}</sys:String>
+    <sys:String x:Key="Gateway.ConnectSuccess">Gateway connected</sys:String>
+    <sys:String x:Key="Gateway.ConnectFailed">Gateway connection failed: {0}</sys:String>
+    <sys:String x:Key="Gateway.DisconnectSuccess">Gateway disconnected</sys:String>
+    <sys:String x:Key="Gateway.LastConnected">Last Connected</sys:String>
+
+    <!-- ==================== ETS Import ==================== -->
+    <sys:String x:Key="Ets.Title">ETS Project Import</sys:String>
+    <sys:String x:Key="Ets.Step1">Select .knxproj File</sys:String>
+    <sys:String x:Key="Ets.Step2">Select knxkeys File</sys:String>
+    <sys:String x:Key="Ets.Step3">Preview Import Data</sys:String>
+    <sys:String x:Key="Ets.Step4">Execute Import</sys:String>
+    <sys:String x:Key="Ets.BrowseKnxproj">Browse .knxproj</sys:String>
+    <sys:String x:Key="Ets.BrowseKnxkeys">Browse knxkeys</sys:String>
+    <sys:String x:Key="Ets.KnxprojFilter">KNX Project Files|*.knxproj</sys:String>
+    <sys:String x:Key="Ets.KnxkeysFilter">KNX Key Files|*.knxkeys</sys:String>
+    <sys:String x:Key="Ets.EnterPassword">Enter knxkeys Password</sys:String>
+    <sys:String x:Key="Ets.Password">Password</sys:String>
+    <sys:String x:Key="Ets.Parsing">Parsing ETS project...</sys:String>
+    <sys:String x:Key="Ets.ParseSuccess">Parse successful</sys:String>
+    <sys:String x:Key="Ets.ParseFailed">Parse failed: {0}</sys:String>
+    <sys:String x:Key="Ets.DeviceCount">Devices</sys:String>
+    <sys:String x:Key="Ets.GroupAddressCount">Group Addresses</sys:String>
+    <sys:String x:Key="Ets.Importing">Importing data...</sys:String>
+    <sys:String x:Key="Ets.ImportSuccess">Import successful! {0} devices, {1} group addresses imported</sys:String>
+    <sys:String x:Key="Ets.ImportFailed">Import failed: {0}</sys:String>
+    <sys:String x:Key="Ets.Back">Back</sys:String>
+    <sys:String x:Key="Ets.Next">Next</sys:String>
+    <sys:String x:Key="Ets.Finish">Finish</sys:String>
+    <sys:String x:Key="Ets.Cancel">Cancel</sys:String>
+    <sys:String x:Key="Ets.SelectGateway">Select Target Gateway</sys:String>
+    <sys:String x:Key="Ets.ColDeviceName">Device Name</sys:String>
+    <sys:String x:Key="Ets.ColDeviceAddr">Physical Address</sys:String>
+    <sys:String x:Key="Ets.ColMedium">Medium</sys:String>
+    <sys:String x:Key="Ets.ColGA">Group Address</sys:String>
+    <sys:String x:Key="Ets.ColGADpt">DPT</sys:String>
+    <sys:String x:Key="Ets.ColGAFlag">Flags</sys:String>
+
+    <!-- ==================== Energy Monitoring ==================== -->
+    <sys:String x:Key="Energy.Title">Energy Monitoring</sys:String>
+    <sys:String x:Key="Energy.Overview">Overview</sys:String>
+    <sys:String x:Key="Energy.Daily">Daily</sys:String>
+    <sys:String x:Key="Energy.Monthly">Monthly</sys:String>
+    <sys:String x:Key="Energy.Yearly">Yearly</sys:String>
+    <sys:String x:Key="Energy.ByLocation">By Location</sys:String>
+    <sys:String x:Key="Energy.PeakHours">Peak Hours</sys:String>
+    <sys:String x:Key="Energy.Details">Details</sys:String>
+    <sys:String x:Key="Energy.TodayConsumption">Today</sys:String>
+    <sys:String x:Key="Energy.MonthConsumption">This Month</sys:String>
+    <sys:String x:Key="Energy.YearConsumption">This Year</sys:String>
+    <sys:String x:Key="Energy.RealtimePower">Real-time Power</sys:String>
+    <sys:String x:Key="Energy.PeakPower">Peak Power</sys:String>
+    <sys:String x:Key="Energy.AvgPower">Avg Power</sys:String>
+    <sys:String x:Key="Energy.Unit">kWh</sys:String>
+    <sys:String x:Key="Energy.PowerUnit">kW</sys:String>
+    <sys:String x:Key="Energy.ColDate">Date</sys:String>
+    <sys:String x:Key="Energy.ColMeter">Meter</sys:String>
+    <sys:String x:Key="Energy.ColLocation">Location</sys:String>
+    <sys:String x:Key="Energy.ColConsumption">Consumption</sys:String>
+    <sys:String x:Key="Energy.ColPeak">Peak</sys:String>
+    <sys:String x:Key="Energy.ColAvg">Average</sys:String>
+    <sys:String x:Key="Energy.SelectDateRange">Select Date Range</sys:String>
+    <sys:String x:Key="Energy.Export">Export Report</sys:String>
+    <sys:String x:Key="Energy.NoData">No energy data</sys:String>
+    <sys:String x:Key="Energy.ChartLine">Line Chart</sys:String>
+    <sys:String x:Key="Energy.ChartBar">Bar Chart</sys:String>
+    <sys:String x:Key="Energy.ExportSuccess">Report exported: {0}</sys:String>
+    <sys:String x:Key="Energy.ExportFailed">Export failed: {0}</sys:String>
+
+    <!-- ==================== FUXA Integration ==================== -->
+    <sys:String x:Key="Fuxa.Title">FUXA Integration</sys:String>
+    <sys:String x:Key="Fuxa.Config">FUXA Configuration</sys:String>
+    <sys:String x:Key="Fuxa.Url">FUXA Server URL</sys:String>
+    <sys:String x:Key="Fuxa.Username">Username</sys:String>
+    <sys:String x:Key="Fuxa.Password">Password</sys:String>
+    <sys:String x:Key="Fuxa.Connect">Connect FUXA</sys:String>
+    <sys:String x:Key="Fuxa.Disconnect">Disconnect FUXA</sys:String>
+    <sys:String x:Key="Fuxa.Connected">FUXA Connected</sys:String>
+    <sys:String x:Key="Fuxa.Disconnected">FUXA Disconnected</sys:String>
+    <sys:String x:Key="Fuxa.SyncTags">Sync Tags</sys:String>
+    <sys:String x:Key="Fuxa.TagCount">Tag Count</sys:String>
+    <sys:String x:Key="Fuxa.SyncedCount">Synced</sys:String>
+    <sys:String x:Key="Fuxa.PendingCount">Pending</sys:String>
+    <sys:String x:Key="Fuxa.SyncSuccess">Tags synced successfully</sys:String>
+    <sys:String x:Key="Fuxa.SyncFailed">Tag sync failed: {0}</sys:String>
+    <sys:String x:Key="Fuxa.Preview">FUXA Preview</sys:String>
+    <sys:String x:Key="Fuxa.WebViewError">WebView2 initialization failed. Please ensure WebView2 Runtime is installed.</sys:String>
+    <sys:String x:Key="Fuxa.AutoSync">Auto Sync</sys:String>
+    <sys:String x:Key="Fuxa.AutoSyncDesc">Automatically sync device status to FUXA</sys:String>
+
+    <!-- ==================== Control page (batch enhanced) ==================== -->
+    <sys:String x:Key="Ctrl.Search">Search devices...</sys:String>
+    <sys:String x:Key="Ctrl.FilterType">Device Type</sys:String>
+    <sys:String x:Key="Ctrl.TypeLight">Light</sys:String>
+    <sys:String x:Key="Ctrl.TypeDimmer">Dimmer</sys:String>
+    <sys:String x:Key="Ctrl.TypeCurtain">Curtain</sys:String>
+    <sys:String x:Key="Ctrl.TypeSensor">Sensor</sys:String>
+    <sys:String x:Key="Ctrl.TypeRgb">RGB Light</sys:String>
+    <sys:String x:Key="Ctrl.TypeHvac">HVAC</sys:String>
+    <sys:String x:Key="Ctrl.TypeFanCoil">Fan Coil</sys:String>
+    <sys:String x:Key="Ctrl.TypePresence">Presence</sys:String>
+    <sys:String x:Key="Ctrl.TypeAirQuality">Air Quality</sys:String>
+    <sys:String x:Key="Ctrl.BatchMode">Batch Mode</sys:String>
+    <sys:String x:Key="Ctrl.SelectAll">Select All</sys:String>
+    <sys:String x:Key="Ctrl.DeselectAll">Deselect All</sys:String>
+    <sys:String x:Key="Ctrl.BatchOn">Batch On</sys:String>
+    <sys:String x:Key="Ctrl.BatchOff">Batch Off</sys:String>
+    <sys:String x:Key="Ctrl.ViewGrid">Grid View</sys:String>
+    <sys:String x:Key="Ctrl.ViewList">List View</sys:String>
+    <sys:String x:Key="Ctrl.StatusDetail">Status Detail</sys:String>
+    <sys:String x:Key="Ctrl.SelectedCount">Selected: {0}</sys:String>
+    <sys:String x:Key="Ctrl.NoSelection">Please select devices first</sys:String>
+    <sys:String x:Key="Ctrl.BatchSuccess">Batch operation completed</sys:String>
+    <sys:String x:Key="Ctrl.BatchFailed">Batch operation failed: {0}</sys:String>
+
+    <!-- ==================== Task manager (enhanced) ==================== -->
+    <sys:String x:Key="Task.ColHolidayMode">Holiday</sys:String>
+    <sys:String x:Key="Task.HolidayNone">None</sys:String>
+    <sys:String x:Key="Task.HolidaySkip">Skip on Holiday</sys:String>
+    <sys:String x:Key="Task.HolidayOnly">Only on Holiday</sys:String>
+    <sys:String x:Key="Task.HolidayShift">Shift to Workday</sys:String>
+    <sys:String x:Key="Task.SceneRef">Linked Scene</sys:String>
+    <sys:String x:Key="Task.CallSceneBtn">Scene</sys:String>
+    <sys:String x:Key="Task.TotalCount">Total Tasks</sys:String>
+    <sys:String x:Key="Task.EnabledCount">Enabled</sys:String>
+    <sys:String x:Key="Task.DisabledCount">Disabled</sys:String>
+    <sys:String x:Key="Task.SceneExecuteSuccess">Scene executed successfully</sys:String>
+    <sys:String x:Key="Task.SceneExecuteFailed">Scene execution failed: {0}</sys:String>
+
+    <!-- ==================== Branding (enhanced) ==================== -->
+    <sys:String x:Key="Brand.Gateway.Title">Gateway Brand</sys:String>
+    <sys:String x:Key="Brand.Gateway.DefaultName">Weijing Gateway</sys:String>
+
+</ResourceDictionary>

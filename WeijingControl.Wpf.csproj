@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- 外壳更名：产出二进制改为 WeijingControl；命名空间仍保持 KnxDebugger.* 不变 -->
+    <RootNamespace>KnxDebugger</RootNamespace>
+    <AssemblyName>WeijingControl</AssemblyName>
+    <Version>3.0.0</Version>
+    <Product>蔚境智控中控软件</Product>
+    <Company>Weijing Control</Company>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Knx.Falcon.Sdk" Version="6.1.6264" />
+    <PackageReference Include="log4net" Version="2.0.15" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="H.NotifyIcon.Wpf" Version="2.2.0" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="src\WeijingControl.Core\WeijingControl.Core.csproj" />
+  </ItemGroup>
+
+  <!-- 排除子项目目录（tests/src/docker/deploy 不属于 WPF 项目） -->
+  <ItemGroup>
+    <Compile Remove="tests\**" />
+    <Compile Remove="src\**" />
+    <Compile Remove="deploy\**" />
+    <Compile Remove="docker\**" />
+  </ItemGroup>
+
+  <!-- 资源字典用 Resource（而非默认 Page）Build Action，确保中英文字典都以原始 xaml
+       嵌入主程序集。WPF 默认只嵌入被 App.xaml 引用的 ResourceDictionary（Page/baml），
+       未引用的 en-US 不会嵌入，导致运行时切换英文 pack URI 加载失败。
+       改用 Resource + XamlReader 动态加载，两个字典都能可靠嵌入和加载。 -->
+  <ItemGroup>
+    <Page Remove="Resources\Strings.zh-CN.xaml" />
+    <Page Remove="Resources\Strings.en-US.xaml" />
+    <Resource Include="Resources\Strings.zh-CN.xaml" />
+    <Resource Include="Resources\Strings.en-US.xaml" />
+  </ItemGroup>
+
+</Project>

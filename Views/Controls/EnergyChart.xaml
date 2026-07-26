@@ -1,0 +1,19 @@
+<UserControl x:Class="KnxDebugger.Views.Controls.EnergyChart"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <Grid>
+        <!-- 标题 -->
+        <TextBlock x:Name="txtTitle" Text="--" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="11"
+                   HorizontalAlignment="Left" VerticalAlignment="Top" Margin="4,2,0,0"/>
+
+        <!-- Canvas 绘图区 -->
+        <Canvas x:Name="chartCanvas" ClipToBounds="True" Margin="0,20,0,0"/>
+
+        <!-- 悬浮提示 -->
+        <Border x:Name="tooltip" Background="{DynamicResource Brand.InputBg}" BorderBrush="{DynamicResource Brand.Primary}" BorderThickness="1"
+                CornerRadius="4" Padding="6,3" Visibility="Collapsed" IsHitTestVisible="False">
+            <TextBlock x:Name="tooltipText" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="11"/>
+        </Border>
+    </Grid>
+</UserControl>

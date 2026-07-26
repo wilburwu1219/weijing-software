@@ -1,0 +1,37 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- ====================================================================
+         浅色主题 —— 蔚境智控中控软件
+         品牌色与深色保持一致；仅覆盖中性键与交互辅助键（浅色值）。
+         ==================================================================== -->
+
+    <!-- ==================== 中性色（浅色） ==================== -->
+    <SolidColorBrush x:Key="Brand.Bg" Color="#F5F8F7"/>
+    <SolidColorBrush x:Key="Brand.BgAlt" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brand.Surface" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brand.TextPrimary" Color="#1A2B33"/>
+    <SolidColorBrush x:Key="Brand.TextSecondary" Color="#4A5A66"/>
+    <SolidColorBrush x:Key="Brand.Border" Color="#D8E2E0"/>
+
+    <!-- ==================== 控件/输入（浅色） ==================== -->
+    <SolidColorBrush x:Key="Brand.ControlBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brand.ControlFg" Color="#1A2B33"/>
+    <SolidColorBrush x:Key="Brand.InputBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brand.InputFg" Color="#1A2B33"/>
+
+    <!-- ==================== 交互态辅助键（浅色） ==================== -->
+    <SolidColorBrush x:Key="Brand.Hover" Color="#E8F0EE"/>
+    <SolidColorBrush x:Key="Brand.Pressed" Color="#D2E3E0"/>
+    <SolidColorBrush x:Key="Brand.ControlDisabled" Color="#E2E8E6"/>
+    <SolidColorBrush x:Key="Brand.TextDisabled" Color="#9AA8AE"/>
+    <SolidColorBrush x:Key="Brand.MenuBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brand.MenuBorder" Color="#D8E2E0"/>
+
+    <!-- ==================== 应用文案 ==================== -->
+    <sys:String x:Key="App.Title">蔚境智控中控软件</sys:String>
+    <sys:String x:Key="App.Subtitle">Weijing Smart Control</sys:String>
+    <sys:String x:Key="Brand.LogoPath"></sys:String>
+
+</ResourceDictionary>

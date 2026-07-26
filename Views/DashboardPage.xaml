@@ -1,0 +1,157 @@
+<UserControl x:Class="KnxDebugger.Views.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Brand.Bg}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部标题栏 -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Style="{StaticResource HeaderLabel}" Text="{DynamicResource Dash.Title}"/>
+            <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Content="{DynamicResource Dash.Refresh}" Click="BtnRefresh_Click"/>
+        </Grid>
+
+        <!-- 内容区 -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+
+                <!-- 设备信息卡片 -->
+                <Border Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Dash.DeviceInfo}" Foreground="{DynamicResource Brand.Primary}" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- 设备编码 -->
+                            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Style="{StaticResource LabelText}" Text="{DynamicResource Dash.DeviceCode}" Width="100"/>
+                                <TextBlock x:Name="txtDeviceCode" Text="—" Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <!-- 设备型号 -->
+                            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Style="{StaticResource LabelText}" Text="{DynamicResource Dash.DeviceModel}" Width="100"/>
+                                <TextBlock x:Name="txtDeviceModel" Text="KNX Smart Gateway" Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <!-- 固件版本 -->
+                            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Style="{StaticResource LabelText}" Text="{DynamicResource Dash.DeviceVersion}" Width="100"/>
+                                <TextBlock x:Name="txtDeviceVersion" Text="v1.0.0" Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <!-- 设备状态 -->
+                            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Style="{StaticResource LabelText}" Text="{DynamicResource Dash.DeviceStatus}" Width="100"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse x:Name="dotDeviceStatus" Style="{StaticResource StatusDot}" Margin="0,0,6,0"/>
+                                    <TextBlock x:Name="txtDeviceStatus" Text="—" Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <!-- KNX 总线 -->
+                            <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Style="{StaticResource LabelText}" Text="{DynamicResource Dash.KnxStatus}" Width="100"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse x:Name="dotKnxStatus" Style="{StaticResource StatusDot}" Margin="0,0,6,0"/>
+                                    <TextBlock x:Name="txtKnxStatus" Text="—" Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <!-- 运行时长 -->
+                            <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Style="{StaticResource LabelText}" Text="{DynamicResource Dash.Uptime}" Width="100"/>
+                                <TextBlock x:Name="txtUptime" Text="—" Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 网络信息卡片 -->
+                <Border Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Dash.NetworkInfo}" Foreground="{DynamicResource Brand.Primary}" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- WAN IP -->
+                            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Style="{StaticResource LabelText}" Text="{DynamicResource Dash.WanIp}" Width="100"/>
+                                <TextBlock x:Name="txtWanIp" Text="—" Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <!-- LAN IP -->
+                            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Style="{StaticResource LabelText}" Text="{DynamicResource Dash.LanIp}" Width="100"/>
+                                <TextBlock x:Name="txtLanIp" Text="—" Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <!-- 在线状态 -->
+                            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Style="{StaticResource LabelText}" Text="{DynamicResource Dash.OnlineStatus}" Width="100"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse x:Name="dotOnline" Style="{StaticResource StatusDot}" Margin="0,0,6,0"/>
+                                    <TextBlock x:Name="txtOnline" Text="—" Foreground="{DynamicResource Brand.TextPrimary}" FontSize="13" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 设备统计卡片 -->
+                <Border Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="KNX" Foreground="{DynamicResource Brand.Primary}" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- 设备总数 -->
+                            <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                <TextBlock x:Name="txtTotalPoints" Text="0" Foreground="{DynamicResource Brand.Primary}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource DP.ColName}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <!-- 已启用 -->
+                            <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                <TextBlock x:Name="txtEnabledPoints" Text="0" Foreground="{DynamicResource Brand.Success}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Col.Enabled}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <!-- 发送计数 -->
+                            <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                <TextBlock x:Name="txtSendCount" Text="0" Foreground="{DynamicResource Brand.Success}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Top.Send}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <!-- 接收计数 -->
+                            <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                                <TextBlock x:Name="txtRecvCount" Text="0" Foreground="{DynamicResource Brand.Primary}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Top.Receive}" Foreground="{DynamicResource Brand.TextSecondary}" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

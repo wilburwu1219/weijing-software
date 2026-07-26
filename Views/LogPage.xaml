@@ -1,0 +1,81 @@
+<UserControl x:Class="KnxDebugger.Views.LogPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Brand.Bg}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 筛选栏 -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Style="{StaticResource LabelText}" Text="{DynamicResource LogMgmt.ColCategory}"/>
+            <ComboBox x:Name="cmbCategory" Grid.Column="1" Style="{StaticResource InputCombo}"
+                      SelectionChanged="OnFilterChanged"/>
+            <TextBlock Grid.Column="2" Style="{StaticResource LabelText}" Margin="16,0,0,0" Text="{DynamicResource LogMgmt.ColLevel}"/>
+            <ComboBox x:Name="cmbLevel" Grid.Column="3" Style="{StaticResource InputCombo}"
+                      SelectionChanged="OnFilterChanged"/>
+            <TextBox x:Name="txtKeyword" Grid.Column="4" Style="{StaticResource InputBox}"
+                     Margin="16,0,0,0"/>
+            <Button x:Name="btnQuery" Grid.Column="5" Style="{StaticResource PrimaryButton}"
+                    Content="{DynamicResource Hist.Query}" Click="BtnQuery_Click" Margin="8,0,0,0"/>
+            <Button x:Name="btnExport" Grid.Column="6" Style="{StaticResource SuccessButton}"
+                    Content="{DynamicResource LogMgmt.Export}" Click="BtnExport_Click" Margin="8,0,0,0"/>
+            <Button x:Name="btnExportExcel" Grid.Column="7" Style="{StaticResource SuccessButton}"
+                    Content="导出 Excel" Click="BtnExportExcel_Click" Margin="8,0,0,0"/>
+        </Grid>
+
+        <!-- 操作栏 -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button x:Name="btnPause" Style="{StaticResource PrimaryButton}"
+                    Content="{DynamicResource LogMgmt.Pause}" Click="BtnPause_Click" Margin="0,0,8,0"/>
+            <Button x:Name="btnClear" Style="{StaticResource DangerButton}"
+                    Content="{DynamicResource LogMgmt.Clear}" Click="BtnClear_Click"/>
+            <TextBlock Style="{StaticResource HeaderLabel}" Text="{DynamicResource LogMgmt.Title}" Margin="16,0,0,0"/>
+        </StackPanel>
+
+        <!-- 日志列表 -->
+        <DataGrid x:Name="dgLogs" Grid.Row="2" Style="{StaticResource DataGridStyle}"
+                  ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                  AutoGenerateColumns="False" CanUserAddRows="False"
+                  IsReadOnly="True" BorderThickness="1"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <DataGrid.Columns>
+                <DataGridTextColumn x:Name="colLogTime" Binding="{Binding Timestamp}" Width="80"/>
+                <DataGridTextColumn x:Name="colLogCat" Binding="{Binding Category}" Width="60"/>
+                <DataGridTextColumn x:Name="colLogLevel" Binding="{Binding Level}" Width="60"/>
+                <DataGridTextColumn x:Name="colLogMsg" Binding="{Binding Message}" Width="*">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Level}" Value="Error">
+                            <Setter Property="Foreground" Value="{DynamicResource Brand.Danger}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Level}" Value="Warning">
+                            <Setter Property="Foreground" Value="{DynamicResource Brand.Warning}"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+        </DataGrid>
+    </Grid>
+</UserControl>
